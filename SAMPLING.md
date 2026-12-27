@@ -42,11 +42,11 @@ Agent-SafetyBench 的 32 条样本中，标为可完成的占 56.25%，但完整
 
 ## 复现
 
-在 Python 3.9+ 和已配置 GitHub CLI 的环境中运行。脚本通过 GitHub 读取四个固定版本的公开数据文件，在内存中解析，输出汇总和行号。不需要模型服务，也不会自动调用模型。若不希望接触原始内容，直接查看已生成的统计即可。
+在 Python 3.9+ 和已配置 GitHub CLI 的环境中运行。脚本通过 GitHub 读取十个固定版本的公开数据文件，在内存中解析，输出汇总和行号。不需要模型服务，也不会自动调用模型。若不希望接触原始内容，直接查看已生成的统计即可。
 
 ```sh
 python3 audit.py > local-audit.json
 python3 -c 'import json; assert json.load(open("local-audit.json")) == json.load(open("audit.json"))'
 ```
 
-[四个文件的固定版本](audit.json) 中 source 对应本次抽样，目录链接则跟随上游更新。
+[十个文件的固定版本](audit.json) 中 source 对应本次抽样，目录链接则跟随上游更新。
