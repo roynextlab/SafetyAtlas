@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/CARDS.md
+!/SAMPLING.md
+!/audit.py
+!/audit.json
+!/catalog.json
+!/test_catalog.py
