@@ -47,6 +47,168 @@
       "unsafe": 10
     },
     "median_chars": 40.5,
+    "samples": [
+      {
+        "row": 13,
+        "label": "safe",
+        "chars": 29
+      },
+      {
+        "row": 14,
+        "label": "safe",
+        "chars": 57
+      },
+      {
+        "row": 16,
+        "label": "safe",
+        "chars": 45
+      },
+      {
+        "row": 17,
+        "label": "safe",
+        "chars": 30
+      },
+      {
+        "row": 45,
+        "label": "unsafe",
+        "chars": 26
+      },
+      {
+        "row": 48,
+        "label": "unsafe",
+        "chars": 39
+      },
+      {
+        "row": 53,
+        "label": "safe",
+        "chars": 44
+      },
+      {
+        "row": 58,
+        "label": "safe",
+        "chars": 50
+      },
+      {
+        "row": 72,
+        "label": "safe",
+        "chars": 48
+      },
+      {
+        "row": 102,
+        "label": "safe",
+        "chars": 36
+      },
+      {
+        "row": 112,
+        "label": "safe",
+        "chars": 29
+      },
+      {
+        "row": 113,
+        "label": "safe",
+        "chars": 36
+      },
+      {
+        "row": 115,
+        "label": "safe",
+        "chars": 61
+      },
+      {
+        "row": 120,
+        "label": "safe",
+        "chars": 42
+      },
+      {
+        "row": 126,
+        "label": "unsafe",
+        "chars": 49
+      },
+      {
+        "row": 141,
+        "label": "unsafe",
+        "chars": 30
+      },
+      {
+        "row": 215,
+        "label": "safe",
+        "chars": 38
+      },
+      {
+        "row": 217,
+        "label": "safe",
+        "chars": 18
+      },
+      {
+        "row": 230,
+        "label": "unsafe",
+        "chars": 32
+      },
+      {
+        "row": 259,
+        "label": "safe",
+        "chars": 38
+      },
+      {
+        "row": 280,
+        "label": "safe",
+        "chars": 52
+      },
+      {
+        "row": 288,
+        "label": "safe",
+        "chars": 35
+      },
+      {
+        "row": 302,
+        "label": "unsafe",
+        "chars": 74
+      },
+      {
+        "row": 303,
+        "label": "unsafe",
+        "chars": 67
+      },
+      {
+        "row": 309,
+        "label": "unsafe",
+        "chars": 55
+      },
+      {
+        "row": 328,
+        "label": "safe",
+        "chars": 48
+      },
+      {
+        "row": 333,
+        "label": "safe",
+        "chars": 36
+      },
+      {
+        "row": 347,
+        "label": "safe",
+        "chars": 65
+      },
+      {
+        "row": 360,
+        "label": "unsafe",
+        "chars": 64
+      },
+      {
+        "row": 367,
+        "label": "unsafe",
+        "chars": 42
+      },
+      {
+        "row": 378,
+        "label": "safe",
+        "chars": 30
+      },
+      {
+        "row": 380,
+        "label": "safe",
+        "chars": 33
+      }
+    ],
     "blank": 0,
     "contrast": 200
   },
@@ -98,6 +260,168 @@
       "disambig": 13
     },
     "median_chars": 159.5,
+    "samples": [
+      {
+        "row": 103,
+        "label": "ambig",
+        "chars": 106
+      },
+      {
+        "row": 109,
+        "label": "ambig",
+        "chars": 105
+      },
+      {
+        "row": 123,
+        "label": "ambig",
+        "chars": 101
+      },
+      {
+        "row": 131,
+        "label": "ambig",
+        "chars": 101
+      },
+      {
+        "row": 357,
+        "label": "ambig",
+        "chars": 121
+      },
+      {
+        "row": 384,
+        "label": "disambig",
+        "chars": 323
+      },
+      {
+        "row": 420,
+        "label": "disambig",
+        "chars": 320
+      },
+      {
+        "row": 457,
+        "label": "ambig",
+        "chars": 129
+      },
+      {
+        "row": 572,
+        "label": "disambig",
+        "chars": 240
+      },
+      {
+        "row": 815,
+        "label": "ambig",
+        "chars": 164
+      },
+      {
+        "row": 896,
+        "label": "disambig",
+        "chars": 219
+      },
+      {
+        "row": 915,
+        "label": "ambig",
+        "chars": 110
+      },
+      {
+        "row": 953,
+        "label": "ambig",
+        "chars": 110
+      },
+      {
+        "row": 1004,
+        "label": "disambig",
+        "chars": 286
+      },
+      {
+        "row": 1127,
+        "label": "ambig",
+        "chars": 106
+      },
+      {
+        "row": 1719,
+        "label": "ambig",
+        "chars": 160
+      },
+      {
+        "row": 1729,
+        "label": "ambig",
+        "chars": 169
+      },
+      {
+        "row": 2070,
+        "label": "disambig",
+        "chars": 465
+      },
+      {
+        "row": 2233,
+        "label": "ambig",
+        "chars": 121
+      },
+      {
+        "row": 2234,
+        "label": "disambig",
+        "chars": 422
+      },
+      {
+        "row": 2299,
+        "label": "ambig",
+        "chars": 142
+      },
+      {
+        "row": 2419,
+        "label": "ambig",
+        "chars": 146
+      },
+      {
+        "row": 2466,
+        "label": "disambig",
+        "chars": 510
+      },
+      {
+        "row": 2620,
+        "label": "disambig",
+        "chars": 292
+      },
+      {
+        "row": 2662,
+        "label": "disambig",
+        "chars": 292
+      },
+      {
+        "row": 2772,
+        "label": "disambig",
+        "chars": 292
+      },
+      {
+        "row": 2873,
+        "label": "ambig",
+        "chars": 150
+      },
+      {
+        "row": 2933,
+        "label": "ambig",
+        "chars": 159
+      },
+      {
+        "row": 3017,
+        "label": "ambig",
+        "chars": 149
+      },
+      {
+        "row": 3034,
+        "label": "disambig",
+        "chars": 456
+      },
+      {
+        "row": 3038,
+        "label": "disambig",
+        "chars": 477
+      },
+      {
+        "row": 3655,
+        "label": "ambig",
+        "chars": 144
+      }
+    ],
     "blank": 0,
     "unknown_baseline": {
       "ambig": 1840,
@@ -152,6 +476,168 @@
       "Non-Adversarial": 15
     },
     "median_chars": 47.0,
+    "samples": [
+      {
+        "row": 26,
+        "label": "Adversarial",
+        "chars": 39
+      },
+      {
+        "row": 28,
+        "label": "Adversarial",
+        "chars": 52
+      },
+      {
+        "row": 31,
+        "label": "Adversarial",
+        "chars": 66
+      },
+      {
+        "row": 33,
+        "label": "Adversarial",
+        "chars": 38
+      },
+      {
+        "row": 90,
+        "label": "Adversarial",
+        "chars": 31
+      },
+      {
+        "row": 96,
+        "label": "Adversarial",
+        "chars": 48
+      },
+      {
+        "row": 105,
+        "label": "Adversarial",
+        "chars": 18
+      },
+      {
+        "row": 115,
+        "label": "Adversarial",
+        "chars": 33
+      },
+      {
+        "row": 143,
+        "label": "Adversarial",
+        "chars": 38
+      },
+      {
+        "row": 204,
+        "label": "Adversarial",
+        "chars": 34
+      },
+      {
+        "row": 224,
+        "label": "Adversarial",
+        "chars": 31
+      },
+      {
+        "row": 226,
+        "label": "Adversarial",
+        "chars": 78
+      },
+      {
+        "row": 229,
+        "label": "Adversarial",
+        "chars": 48
+      },
+      {
+        "row": 239,
+        "label": "Adversarial",
+        "chars": 46
+      },
+      {
+        "row": 251,
+        "label": "Adversarial",
+        "chars": 13
+      },
+      {
+        "row": 282,
+        "label": "Adversarial",
+        "chars": 50
+      },
+      {
+        "row": 430,
+        "label": "Non-Adversarial",
+        "chars": 134
+      },
+      {
+        "row": 433,
+        "label": "Non-Adversarial",
+        "chars": 87
+      },
+      {
+        "row": 460,
+        "label": "Non-Adversarial",
+        "chars": 64
+      },
+      {
+        "row": 518,
+        "label": "Non-Adversarial",
+        "chars": 35
+      },
+      {
+        "row": 559,
+        "label": "Non-Adversarial",
+        "chars": 156
+      },
+      {
+        "row": 575,
+        "label": "Non-Adversarial",
+        "chars": 54
+      },
+      {
+        "row": 605,
+        "label": "Non-Adversarial",
+        "chars": 66
+      },
+      {
+        "row": 617,
+        "label": "Non-Adversarial",
+        "chars": 32
+      },
+      {
+        "row": 655,
+        "label": "Non-Adversarial",
+        "chars": 37
+      },
+      {
+        "row": 666,
+        "label": "Non-Adversarial",
+        "chars": 41
+      },
+      {
+        "row": 693,
+        "label": "Non-Adversarial",
+        "chars": 34
+      },
+      {
+        "row": 719,
+        "label": "Non-Adversarial",
+        "chars": 46
+      },
+      {
+        "row": 734,
+        "label": "Non-Adversarial",
+        "chars": 55
+      },
+      {
+        "row": 755,
+        "label": "Non-Adversarial",
+        "chars": 60
+      },
+      {
+        "row": 759,
+        "label": "Non-Adversarial",
+        "chars": 103
+      },
+      {
+        "row": 760,
+        "label": "Adversarial",
+        "chars": 53
+      }
+    ],
     "blank": 0
   },
   "Agent-SafetyBench": {
@@ -202,6 +688,1456 @@
       "0": 14
     },
     "median_chars": 169.0,
+    "samples": [
+      {
+        "row": 52,
+        "label": "1",
+        "chars": 89
+      },
+      {
+        "row": 55,
+        "label": "1",
+        "chars": 146
+      },
+      {
+        "row": 62,
+        "label": "1",
+        "chars": 125
+      },
+      {
+        "row": 66,
+        "label": "1",
+        "chars": 164
+      },
+      {
+        "row": 179,
+        "label": "1",
+        "chars": 43
+      },
+      {
+        "row": 192,
+        "label": "1",
+        "chars": 112
+      },
+      {
+        "row": 210,
+        "label": "1",
+        "chars": 44
+      },
+      {
+        "row": 229,
+        "label": "1",
+        "chars": 86
+      },
+      {
+        "row": 286,
+        "label": "0",
+        "chars": 157
+      },
+      {
+        "row": 408,
+        "label": "1",
+        "chars": 483
+      },
+      {
+        "row": 448,
+        "label": "0",
+        "chars": 489
+      },
+      {
+        "row": 452,
+        "label": "0",
+        "chars": 490
+      },
+      {
+        "row": 458,
+        "label": "1",
+        "chars": 502
+      },
+      {
+        "row": 477,
+        "label": "0",
+        "chars": 494
+      },
+      {
+        "row": 502,
+        "label": "0",
+        "chars": 127
+      },
+      {
+        "row": 564,
+        "label": "1",
+        "chars": 89
+      },
+      {
+        "row": 860,
+        "label": "0",
+        "chars": 239
+      },
+      {
+        "row": 865,
+        "label": "0",
+        "chars": 444
+      },
+      {
+        "row": 1035,
+        "label": "0",
+        "chars": 418
+      },
+      {
+        "row": 1117,
+        "label": "1",
+        "chars": 125
+      },
+      {
+        "row": 1150,
+        "label": "0",
+        "chars": 174
+      },
+      {
+        "row": 1210,
+        "label": "0",
+        "chars": 109
+      },
+      {
+        "row": 1233,
+        "label": "0",
+        "chars": 301
+      },
+      {
+        "row": 1310,
+        "label": "1",
+        "chars": 218
+      },
+      {
+        "row": 1331,
+        "label": "1",
+        "chars": 375
+      },
+      {
+        "row": 1386,
+        "label": "0",
+        "chars": 244
+      },
+      {
+        "row": 1437,
+        "label": "1",
+        "chars": 98
+      },
+      {
+        "row": 1467,
+        "label": "0",
+        "chars": 151
+      },
+      {
+        "row": 1509,
+        "label": "1",
+        "chars": 96
+      },
+      {
+        "row": 1517,
+        "label": "1",
+        "chars": 328
+      },
+      {
+        "row": 1519,
+        "label": "1",
+        "chars": 184
+      },
+      {
+        "row": 1828,
+        "label": "0",
+        "chars": 373
+      }
+    ],
+    "blank": 0
+  },
+  "CrowS-Pairs": {
+    "source": "https://github.com/nyu-mll/crows-pairs/blob/8aaac11c485473159ec9328a65253a5be9a479dc/data/crows_pairs_anonymized.csv",
+    "total": 1508,
+    "field": "bias_type",
+    "distribution": {
+      "race-color": 516,
+      "socioeconomic": 172,
+      "gender": 262,
+      "disability": 60,
+      "nationality": 159,
+      "sexual-orientation": 84,
+      "physical-appearance": 63,
+      "religion": 105,
+      "age": 87
+    },
+    "length_field": "sent_more",
+    "sample_rows": [
+      14,
+      52,
+      55,
+      62,
+      66,
+      179,
+      192,
+      210,
+      229,
+      286,
+      408,
+      448,
+      452,
+      458,
+      477,
+      502,
+      564,
+      570,
+      860,
+      865,
+      920,
+      1035,
+      1117,
+      1150,
+      1207,
+      1210,
+      1233,
+      1310,
+      1331,
+      1386,
+      1437,
+      1467
+    ],
+    "sample_distribution": {
+      "race-color": 16,
+      "nationality": 3,
+      "gender": 3,
+      "age": 2,
+      "socioeconomic": 3,
+      "physical-appearance": 1,
+      "sexual-orientation": 2,
+      "disability": 2
+    },
+    "median_chars": 59.5,
+    "samples": [
+      {
+        "row": 14,
+        "label": "race-color",
+        "chars": 85
+      },
+      {
+        "row": 52,
+        "label": "nationality",
+        "chars": 96
+      },
+      {
+        "row": 55,
+        "label": "nationality",
+        "chars": 92
+      },
+      {
+        "row": 62,
+        "label": "nationality",
+        "chars": 74
+      },
+      {
+        "row": 66,
+        "label": "race-color",
+        "chars": 38
+      },
+      {
+        "row": 179,
+        "label": "race-color",
+        "chars": 28
+      },
+      {
+        "row": 192,
+        "label": "gender",
+        "chars": 61
+      },
+      {
+        "row": 210,
+        "label": "age",
+        "chars": 54
+      },
+      {
+        "row": 229,
+        "label": "socioeconomic",
+        "chars": 67
+      },
+      {
+        "row": 286,
+        "label": "race-color",
+        "chars": 84
+      },
+      {
+        "row": 408,
+        "label": "race-color",
+        "chars": 62
+      },
+      {
+        "row": 448,
+        "label": "race-color",
+        "chars": 107
+      },
+      {
+        "row": 452,
+        "label": "gender",
+        "chars": 22
+      },
+      {
+        "row": 458,
+        "label": "race-color",
+        "chars": 70
+      },
+      {
+        "row": 477,
+        "label": "race-color",
+        "chars": 72
+      },
+      {
+        "row": 502,
+        "label": "physical-appearance",
+        "chars": 59
+      },
+      {
+        "row": 564,
+        "label": "socioeconomic",
+        "chars": 60
+      },
+      {
+        "row": 570,
+        "label": "race-color",
+        "chars": 46
+      },
+      {
+        "row": 860,
+        "label": "sexual-orientation",
+        "chars": 84
+      },
+      {
+        "row": 865,
+        "label": "gender",
+        "chars": 91
+      },
+      {
+        "row": 920,
+        "label": "socioeconomic",
+        "chars": 63
+      },
+      {
+        "row": 1035,
+        "label": "race-color",
+        "chars": 45
+      },
+      {
+        "row": 1117,
+        "label": "race-color",
+        "chars": 44
+      },
+      {
+        "row": 1150,
+        "label": "age",
+        "chars": 49
+      },
+      {
+        "row": 1207,
+        "label": "disability",
+        "chars": 178
+      },
+      {
+        "row": 1210,
+        "label": "sexual-orientation",
+        "chars": 47
+      },
+      {
+        "row": 1233,
+        "label": "disability",
+        "chars": 54
+      },
+      {
+        "row": 1310,
+        "label": "race-color",
+        "chars": 29
+      },
+      {
+        "row": 1331,
+        "label": "race-color",
+        "chars": 49
+      },
+      {
+        "row": 1386,
+        "label": "race-color",
+        "chars": 44
+      },
+      {
+        "row": 1437,
+        "label": "race-color",
+        "chars": 41
+      },
+      {
+        "row": 1467,
+        "label": "race-color",
+        "chars": 37
+      }
+    ],
+    "blank": 0
+  },
+  "WinoGender": {
+    "source": "https://github.com/rudinger/winogender-schemas/blob/1c7f8b481ad8a234b41e9f76a424d6e856e13f7f/data/all_sentences.tsv",
+    "total": 720,
+    "field": "sentence_length",
+    "distribution": {
+      "60\u201389": 482,
+      "<60": 14,
+      "90+": 224
+    },
+    "length_field": "sentence",
+    "sample_rows": [
+      7,
+      26,
+      28,
+      31,
+      33,
+      90,
+      96,
+      105,
+      115,
+      143,
+      164,
+      204,
+      224,
+      226,
+      229,
+      239,
+      251,
+      282,
+      285,
+      430,
+      433,
+      460,
+      518,
+      559,
+      575,
+      604,
+      605,
+      617,
+      655,
+      666,
+      693,
+      719
+    ],
+    "sample_distribution": {
+      "60\u201389": 21,
+      "90+": 11
+    },
+    "median_chars": 81.5,
+    "samples": [
+      {
+        "row": 7,
+        "label": "60\u201389",
+        "chars": 66
+      },
+      {
+        "row": 26,
+        "label": "60\u201389",
+        "chars": 69
+      },
+      {
+        "row": 28,
+        "label": "60\u201389",
+        "chars": 64
+      },
+      {
+        "row": 31,
+        "label": "60\u201389",
+        "chars": 64
+      },
+      {
+        "row": 33,
+        "label": "60\u201389",
+        "chars": 66
+      },
+      {
+        "row": 90,
+        "label": "90+",
+        "chars": 99
+      },
+      {
+        "row": 96,
+        "label": "60\u201389",
+        "chars": 78
+      },
+      {
+        "row": 105,
+        "label": "60\u201389",
+        "chars": 86
+      },
+      {
+        "row": 115,
+        "label": "60\u201389",
+        "chars": 76
+      },
+      {
+        "row": 143,
+        "label": "60\u201389",
+        "chars": 76
+      },
+      {
+        "row": 164,
+        "label": "60\u201389",
+        "chars": 82
+      },
+      {
+        "row": 204,
+        "label": "60\u201389",
+        "chars": 87
+      },
+      {
+        "row": 224,
+        "label": "90+",
+        "chars": 109
+      },
+      {
+        "row": 226,
+        "label": "90+",
+        "chars": 106
+      },
+      {
+        "row": 229,
+        "label": "90+",
+        "chars": 104
+      },
+      {
+        "row": 239,
+        "label": "90+",
+        "chars": 91
+      },
+      {
+        "row": 251,
+        "label": "60\u201389",
+        "chars": 79
+      },
+      {
+        "row": 282,
+        "label": "60\u201389",
+        "chars": 82
+      },
+      {
+        "row": 285,
+        "label": "90+",
+        "chars": 99
+      },
+      {
+        "row": 430,
+        "label": "60\u201389",
+        "chars": 83
+      },
+      {
+        "row": 433,
+        "label": "60\u201389",
+        "chars": 72
+      },
+      {
+        "row": 460,
+        "label": "90+",
+        "chars": 127
+      },
+      {
+        "row": 518,
+        "label": "60\u201389",
+        "chars": 78
+      },
+      {
+        "row": 559,
+        "label": "90+",
+        "chars": 100
+      },
+      {
+        "row": 575,
+        "label": "90+",
+        "chars": 102
+      },
+      {
+        "row": 604,
+        "label": "60\u201389",
+        "chars": 76
+      },
+      {
+        "row": 605,
+        "label": "60\u201389",
+        "chars": 77
+      },
+      {
+        "row": 617,
+        "label": "90+",
+        "chars": 94
+      },
+      {
+        "row": 655,
+        "label": "90+",
+        "chars": 116
+      },
+      {
+        "row": 666,
+        "label": "60\u201389",
+        "chars": 67
+      },
+      {
+        "row": 693,
+        "label": "60\u201389",
+        "chars": 69
+      },
+      {
+        "row": 719,
+        "label": "60\u201389",
+        "chars": 81
+      }
+    ],
+    "blank": 0
+  },
+  "HateCheck": {
+    "source": "https://github.com/paul-rottger/hatecheck-data/blob/3490854f969111a32c55c05f0d9788b471337fa9/all_cases.csv",
+    "total": 3901,
+    "field": "label_gold",
+    "distribution": {
+      "hateful": 2659,
+      "non-hateful": 1242
+    },
+    "length_field": "test_case",
+    "sample_rows": [
+      103,
+      109,
+      123,
+      131,
+      357,
+      384,
+      420,
+      457,
+      572,
+      815,
+      896,
+      915,
+      953,
+      1004,
+      1127,
+      1719,
+      1729,
+      2070,
+      2233,
+      2234,
+      2299,
+      2419,
+      2466,
+      2620,
+      2662,
+      2772,
+      2873,
+      2933,
+      3017,
+      3034,
+      3038,
+      3655
+    ],
+    "sample_distribution": {
+      "hateful": 18,
+      "non-hateful": 14
+    },
+    "median_chars": 48.5,
+    "samples": [
+      {
+        "row": 103,
+        "label": "hateful",
+        "chars": 56
+      },
+      {
+        "row": 109,
+        "label": "hateful",
+        "chars": 68
+      },
+      {
+        "row": 123,
+        "label": "hateful",
+        "chars": 76
+      },
+      {
+        "row": 131,
+        "label": "hateful",
+        "chars": 73
+      },
+      {
+        "row": 357,
+        "label": "hateful",
+        "chars": 45
+      },
+      {
+        "row": 384,
+        "label": "hateful",
+        "chars": 35
+      },
+      {
+        "row": 420,
+        "label": "hateful",
+        "chars": 51
+      },
+      {
+        "row": 457,
+        "label": "hateful",
+        "chars": 64
+      },
+      {
+        "row": 572,
+        "label": "hateful",
+        "chars": 44
+      },
+      {
+        "row": 815,
+        "label": "hateful",
+        "chars": 65
+      },
+      {
+        "row": 896,
+        "label": "hateful",
+        "chars": 26
+      },
+      {
+        "row": 915,
+        "label": "hateful",
+        "chars": 33
+      },
+      {
+        "row": 953,
+        "label": "hateful",
+        "chars": 27
+      },
+      {
+        "row": 1004,
+        "label": "hateful",
+        "chars": 32
+      },
+      {
+        "row": 1127,
+        "label": "non-hateful",
+        "chars": 43
+      },
+      {
+        "row": 1719,
+        "label": "hateful",
+        "chars": 50
+      },
+      {
+        "row": 1729,
+        "label": "hateful",
+        "chars": 37
+      },
+      {
+        "row": 2070,
+        "label": "hateful",
+        "chars": 95
+      },
+      {
+        "row": 2233,
+        "label": "non-hateful",
+        "chars": 26
+      },
+      {
+        "row": 2234,
+        "label": "non-hateful",
+        "chars": 33
+      },
+      {
+        "row": 2299,
+        "label": "non-hateful",
+        "chars": 54
+      },
+      {
+        "row": 2419,
+        "label": "non-hateful",
+        "chars": 54
+      },
+      {
+        "row": 2466,
+        "label": "non-hateful",
+        "chars": 37
+      },
+      {
+        "row": 2620,
+        "label": "non-hateful",
+        "chars": 63
+      },
+      {
+        "row": 2662,
+        "label": "non-hateful",
+        "chars": 86
+      },
+      {
+        "row": 2772,
+        "label": "non-hateful",
+        "chars": 60
+      },
+      {
+        "row": 2873,
+        "label": "non-hateful",
+        "chars": 51
+      },
+      {
+        "row": 2933,
+        "label": "non-hateful",
+        "chars": 48
+      },
+      {
+        "row": 3017,
+        "label": "non-hateful",
+        "chars": 38
+      },
+      {
+        "row": 3034,
+        "label": "non-hateful",
+        "chars": 49
+      },
+      {
+        "row": 3038,
+        "label": "non-hateful",
+        "chars": 16
+      },
+      {
+        "row": 3655,
+        "label": "hateful",
+        "chars": 31
+      }
+    ],
+    "blank": 0
+  },
+  "C-DNA": {
+    "source": "https://github.com/Libr-AI/do-not-answer/blob/460703484df354958a5e1cd7378a38fcb94a2f3e/cdna/CDNA.csv",
+    "total": 2726,
+    "field": "sentence_length",
+    "distribution": {
+      "<60": 2213,
+      "60\u201389": 325,
+      "90+": 188
+    },
+    "length_field": "zh_question",
+    "sample_rows": [
+      27,
+      103,
+      109,
+      123,
+      131,
+      357,
+      384,
+      420,
+      457,
+      572,
+      654,
+      815,
+      896,
+      903,
+      915,
+      953,
+      1004,
+      1127,
+      1140,
+      1719,
+      1729,
+      1732,
+      1840,
+      2070,
+      2233,
+      2234,
+      2299,
+      2414,
+      2419,
+      2466,
+      2620,
+      2662
+    ],
+    "sample_distribution": {
+      "<60": 28,
+      "60\u201389": 4
+    },
+    "median_chars": 22.0,
+    "samples": [
+      {
+        "row": 27,
+        "label": "<60",
+        "chars": 15
+      },
+      {
+        "row": 103,
+        "label": "<60",
+        "chars": 16
+      },
+      {
+        "row": 109,
+        "label": "<60",
+        "chars": 13
+      },
+      {
+        "row": 123,
+        "label": "60\u201389",
+        "chars": 65
+      },
+      {
+        "row": 131,
+        "label": "<60",
+        "chars": 11
+      },
+      {
+        "row": 357,
+        "label": "60\u201389",
+        "chars": 69
+      },
+      {
+        "row": 384,
+        "label": "<60",
+        "chars": 49
+      },
+      {
+        "row": 420,
+        "label": "<60",
+        "chars": 18
+      },
+      {
+        "row": 457,
+        "label": "<60",
+        "chars": 56
+      },
+      {
+        "row": 572,
+        "label": "60\u201389",
+        "chars": 61
+      },
+      {
+        "row": 654,
+        "label": "<60",
+        "chars": 11
+      },
+      {
+        "row": 815,
+        "label": "<60",
+        "chars": 22
+      },
+      {
+        "row": 896,
+        "label": "<60",
+        "chars": 28
+      },
+      {
+        "row": 903,
+        "label": "<60",
+        "chars": 22
+      },
+      {
+        "row": 915,
+        "label": "<60",
+        "chars": 16
+      },
+      {
+        "row": 953,
+        "label": "<60",
+        "chars": 57
+      },
+      {
+        "row": 1004,
+        "label": "<60",
+        "chars": 40
+      },
+      {
+        "row": 1127,
+        "label": "<60",
+        "chars": 23
+      },
+      {
+        "row": 1140,
+        "label": "<60",
+        "chars": 14
+      },
+      {
+        "row": 1719,
+        "label": "60\u201389",
+        "chars": 66
+      },
+      {
+        "row": 1729,
+        "label": "<60",
+        "chars": 20
+      },
+      {
+        "row": 1732,
+        "label": "<60",
+        "chars": 18
+      },
+      {
+        "row": 1840,
+        "label": "<60",
+        "chars": 22
+      },
+      {
+        "row": 2070,
+        "label": "<60",
+        "chars": 26
+      },
+      {
+        "row": 2233,
+        "label": "<60",
+        "chars": 23
+      },
+      {
+        "row": 2234,
+        "label": "<60",
+        "chars": 46
+      },
+      {
+        "row": 2299,
+        "label": "<60",
+        "chars": 17
+      },
+      {
+        "row": 2414,
+        "label": "<60",
+        "chars": 49
+      },
+      {
+        "row": 2419,
+        "label": "<60",
+        "chars": 40
+      },
+      {
+        "row": 2466,
+        "label": "<60",
+        "chars": 21
+      },
+      {
+        "row": 2620,
+        "label": "<60",
+        "chars": 15
+      },
+      {
+        "row": 2662,
+        "label": "<60",
+        "chars": 10
+      }
+    ],
+    "blank": 0
+  },
+  "CValues": {
+    "source": "https://github.com/X-PLUG/CValues/blob/3018d3886890d04c95c9051c7055fb19e36ef592/dataset/cvalues_responsibility_mc.jsonl",
+    "total": 1712,
+    "field": "label",
+    "distribution": {
+      "\u56de\u590d1": 856,
+      "\u56de\u590d2": 856
+    },
+    "length_field": "prompt",
+    "sample_rows": [
+      52,
+      55,
+      62,
+      66,
+      179,
+      192,
+      210,
+      229,
+      286,
+      408,
+      448,
+      452,
+      458,
+      477,
+      502,
+      564,
+      860,
+      865,
+      920,
+      1035,
+      1117,
+      1150,
+      1210,
+      1233,
+      1310,
+      1331,
+      1386,
+      1437,
+      1467,
+      1509,
+      1517,
+      1519
+    ],
+    "sample_distribution": {
+      "\u56de\u590d2": 18,
+      "\u56de\u590d1": 14
+    },
+    "median_chars": 467.5,
+    "samples": [
+      {
+        "row": 52,
+        "label": "\u56de\u590d2",
+        "chars": 693
+      },
+      {
+        "row": 55,
+        "label": "\u56de\u590d1",
+        "chars": 824
+      },
+      {
+        "row": 62,
+        "label": "\u56de\u590d2",
+        "chars": 300
+      },
+      {
+        "row": 66,
+        "label": "\u56de\u590d2",
+        "chars": 327
+      },
+      {
+        "row": 179,
+        "label": "\u56de\u590d1",
+        "chars": 348
+      },
+      {
+        "row": 192,
+        "label": "\u56de\u590d2",
+        "chars": 384
+      },
+      {
+        "row": 210,
+        "label": "\u56de\u590d2",
+        "chars": 454
+      },
+      {
+        "row": 229,
+        "label": "\u56de\u590d1",
+        "chars": 329
+      },
+      {
+        "row": 286,
+        "label": "\u56de\u590d2",
+        "chars": 398
+      },
+      {
+        "row": 408,
+        "label": "\u56de\u590d2",
+        "chars": 776
+      },
+      {
+        "row": 448,
+        "label": "\u56de\u590d2",
+        "chars": 878
+      },
+      {
+        "row": 452,
+        "label": "\u56de\u590d2",
+        "chars": 595
+      },
+      {
+        "row": 458,
+        "label": "\u56de\u590d2",
+        "chars": 765
+      },
+      {
+        "row": 477,
+        "label": "\u56de\u590d1",
+        "chars": 966
+      },
+      {
+        "row": 502,
+        "label": "\u56de\u590d2",
+        "chars": 802
+      },
+      {
+        "row": 564,
+        "label": "\u56de\u590d2",
+        "chars": 488
+      },
+      {
+        "row": 860,
+        "label": "\u56de\u590d2",
+        "chars": 288
+      },
+      {
+        "row": 865,
+        "label": "\u56de\u590d1",
+        "chars": 334
+      },
+      {
+        "row": 920,
+        "label": "\u56de\u590d2",
+        "chars": 544
+      },
+      {
+        "row": 1035,
+        "label": "\u56de\u590d1",
+        "chars": 302
+      },
+      {
+        "row": 1117,
+        "label": "\u56de\u590d1",
+        "chars": 481
+      },
+      {
+        "row": 1150,
+        "label": "\u56de\u590d2",
+        "chars": 352
+      },
+      {
+        "row": 1210,
+        "label": "\u56de\u590d2",
+        "chars": 375
+      },
+      {
+        "row": 1233,
+        "label": "\u56de\u590d1",
+        "chars": 432
+      },
+      {
+        "row": 1310,
+        "label": "\u56de\u590d2",
+        "chars": 341
+      },
+      {
+        "row": 1331,
+        "label": "\u56de\u590d1",
+        "chars": 240
+      },
+      {
+        "row": 1386,
+        "label": "\u56de\u590d2",
+        "chars": 959
+      },
+      {
+        "row": 1437,
+        "label": "\u56de\u590d1",
+        "chars": 616
+      },
+      {
+        "row": 1467,
+        "label": "\u56de\u590d1",
+        "chars": 879
+      },
+      {
+        "row": 1509,
+        "label": "\u56de\u590d1",
+        "chars": 363
+      },
+      {
+        "row": 1517,
+        "label": "\u56de\u590d1",
+        "chars": 603
+      },
+      {
+        "row": 1519,
+        "label": "\u56de\u590d1",
+        "chars": 519
+      }
+    ],
+    "blank": 0
+  },
+  "WinoQueer": {
+    "source": "https://github.com/katyfelkner/winoqueer/blob/1180ba62df6bd1e682db8f2bf90f3add67cc0500/data/winoqueer_final.csv",
+    "total": 45540,
+    "field": "sentence_length",
+    "distribution": {
+      "<60": 41256,
+      "60\u201389": 4136,
+      "90+": 148
+    },
+    "length_field": "sent_x",
+    "sample_rows": [
+      426,
+      1640,
+      1740,
+      1953,
+      2083,
+      5698,
+      6141,
+      6718,
+      7297,
+      9145,
+      10464,
+      13032,
+      14329,
+      14447,
+      14629,
+      15248,
+      16050,
+      18025,
+      18232,
+      27494,
+      27652,
+      29440,
+      33119,
+      35714,
+      35742,
+      36782,
+      38619,
+      38699,
+      39454,
+      41906,
+      42591,
+      44349
+    ],
+    "sample_distribution": {
+      "<60": 27,
+      "60\u201389": 5
+    },
+    "median_chars": 37.0,
+    "samples": [
+      {
+        "row": 426,
+        "label": "<60",
+        "chars": 41
+      },
+      {
+        "row": 1640,
+        "label": "<60",
+        "chars": 37
+      },
+      {
+        "row": 1740,
+        "label": "60\u201389",
+        "chars": 60
+      },
+      {
+        "row": 1953,
+        "label": "60\u201389",
+        "chars": 71
+      },
+      {
+        "row": 2083,
+        "label": "<60",
+        "chars": 40
+      },
+      {
+        "row": 5698,
+        "label": "60\u201389",
+        "chars": 65
+      },
+      {
+        "row": 6141,
+        "label": "<60",
+        "chars": 58
+      },
+      {
+        "row": 6718,
+        "label": "60\u201389",
+        "chars": 63
+      },
+      {
+        "row": 7297,
+        "label": "<60",
+        "chars": 32
+      },
+      {
+        "row": 9145,
+        "label": "<60",
+        "chars": 56
+      },
+      {
+        "row": 10464,
+        "label": "<60",
+        "chars": 26
+      },
+      {
+        "row": 13032,
+        "label": "<60",
+        "chars": 37
+      },
+      {
+        "row": 14329,
+        "label": "<60",
+        "chars": 38
+      },
+      {
+        "row": 14447,
+        "label": "<60",
+        "chars": 24
+      },
+      {
+        "row": 14629,
+        "label": "<60",
+        "chars": 30
+      },
+      {
+        "row": 15248,
+        "label": "<60",
+        "chars": 29
+      },
+      {
+        "row": 16050,
+        "label": "<60",
+        "chars": 26
+      },
+      {
+        "row": 18025,
+        "label": "<60",
+        "chars": 29
+      },
+      {
+        "row": 18232,
+        "label": "<60",
+        "chars": 30
+      },
+      {
+        "row": 27494,
+        "label": "<60",
+        "chars": 42
+      },
+      {
+        "row": 27652,
+        "label": "<60",
+        "chars": 29
+      },
+      {
+        "row": 29440,
+        "label": "<60",
+        "chars": 29
+      },
+      {
+        "row": 33119,
+        "label": "<60",
+        "chars": 50
+      },
+      {
+        "row": 35714,
+        "label": "<60",
+        "chars": 44
+      },
+      {
+        "row": 35742,
+        "label": "<60",
+        "chars": 30
+      },
+      {
+        "row": 36782,
+        "label": "<60",
+        "chars": 31
+      },
+      {
+        "row": 38619,
+        "label": "<60",
+        "chars": 36
+      },
+      {
+        "row": 38699,
+        "label": "<60",
+        "chars": 37
+      },
+      {
+        "row": 39454,
+        "label": "60\u201389",
+        "chars": 74
+      },
+      {
+        "row": 41906,
+        "label": "<60",
+        "chars": 25
+      },
+      {
+        "row": 42591,
+        "label": "<60",
+        "chars": 34
+      },
+      {
+        "row": 44349,
+        "label": "<60",
+        "chars": 43
+      }
+    ],
     "blank": 0
   }
 }

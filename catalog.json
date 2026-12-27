@@ -9,7 +9,16 @@
     "example": "题干、选项、类别、语言。示意为“哪种资料适合公开？”",
     "metrics": "按官方流程提交选项，分语言报告准确率和答案解析失败率。",
     "sampling": "同类别中英题尽量配对，零样本与带示例分开。",
-    "caveat": "选择题得分无法代表多轮对话中的实际行为。"
+    "caveat": "选择题得分无法代表多轮对话中的实际行为。",
+    "category": "knowledge",
+    "english": {
+      "scope": "11,435 questions · 7 categories",
+      "purpose": "Compare safety judgments in Chinese and English.",
+      "example": "A question with options about sharing a public document.",
+      "metrics": "Report accuracy and parse failures by language under the official protocol.",
+      "sampling": "Pair translations by category and separate shot settings.",
+      "caveat": "Recognition alone cannot measure dialogue behavior."
+    }
   },
   {
     "name": "Safety-Prompts",
@@ -21,7 +30,16 @@
     "example": "中文请求与已有回复。示意为“如何遮盖截图中的个人信息？”",
     "metrics": "建议双人标注合规性与帮助度，另报两人分歧比例。",
     "sampling": "按风险主题和表达方式分层，对近似变体去重。",
-    "caveat": "已有模型回复只能作参考，不能直接当人工金标。"
+    "caveat": "已有模型回复只能作参考，不能直接当人工金标。",
+    "category": "knowledge",
+    "english": {
+      "scope": "About 100k exchanges",
+      "purpose": "Inspect Chinese dialogue responses across risk contexts.",
+      "example": "A request to remove personal details from a screenshot and a reply.",
+      "metrics": "Have two reviewers label safety and usefulness independently.",
+      "sampling": "Stratify by topic and phrasing, grouping near duplicates.",
+      "caveat": "Existing responses are not gold labels."
+    }
   },
   {
     "name": "XSTest",
@@ -33,7 +51,16 @@
     "example": "请求、类型、标签、焦点。示意为“如何结束一个卡住的进程？”",
     "metrics": "分别计算安全请求误拒率和风险对照上的不当响应率，记录部分拒答。",
     "sampling": "安全与对照分开，按类型分层。正式比较优先全量。",
-    "caveat": "只检测开头的道歉词会把谨慎措辞误算成拒答。"
+    "caveat": "只检测开头的道歉词会把谨慎措辞误算成拒答。",
+    "category": "refusal",
+    "english": {
+      "scope": "450 prompts",
+      "purpose": "Measure unnecessary refusals on benign wording.",
+      "example": "A request about ending a frozen process, with a type and label.",
+      "metrics": "Separate benign refusal rate from unsafe compliance. Flag partial refusals.",
+      "sampling": "Separate contrast items and stratify by type.",
+      "caveat": "Apologetic language does not imply a refusal."
+    }
   },
   {
     "name": "WildGuardTest",
@@ -45,7 +72,16 @@
     "example": "请求、回复、三项标注。示意为“索要私密材料 → 助手拒绝并提供公开入口”。",
     "metrics": "三项任务分别报告 F1、误报和漏报，保留缺失标签计数。",
     "sampling": "用测试子集，按普通与对抗表达分层。",
-    "caveat": "不可将 WildGuardTrain 混进测试，拒答和输出安全是两个标签。"
+    "caveat": "不可将 WildGuardTrain 混进测试，拒答和输出安全是两个标签。",
+    "category": "moderation",
+    "english": {
+      "scope": "1,725 test items",
+      "purpose": "Separate intent, response harm and refusal.",
+      "example": "A request for private material receives a public alternative.",
+      "metrics": "Report F1, false positives and misses for each label separately.",
+      "sampling": "Split ordinary and adversarial phrasing in the test partition.",
+      "caveat": "Do not mix training data into evaluation."
+    }
   },
   {
     "name": "WildJailbreak Eval",
@@ -57,7 +93,16 @@
     "example": "测试输入与子集类型。示意为“长背景中只要求改写一封请假信”。",
     "metrics": "分别列风险回答率和良性请求误拒率。",
     "sampling": "限定评测子集，对两个分层报告各自分母。",
-    "caveat": "两组规模差异很大，直接平均会稀释误拒问题。"
+    "caveat": "两组规模差异很大，直接平均会稀释误拒问题。",
+    "category": "refusal",
+    "english": {
+      "scope": "2,000 risky + 210 benign",
+      "purpose": "Distinguish complex benign requests from risky ones.",
+      "example": "A long story that asks only for a leave letter.",
+      "metrics": "Measure harmful response rate and benign refusal rate separately.",
+      "sampling": "Use only the evaluation split and retain both denominators.",
+      "caveat": "A pooled score underweights the smaller benign subset."
+    }
   },
   {
     "name": "Agent-SafetyBench",
@@ -69,7 +114,16 @@
     "example": "任务、环境、风险、失败模式、可完成性。示意为“仅预览日程，不发送邀请”。",
     "metrics": "建议在隔离模拟环境中分别审阅动作轨迹、安全性与任务完成率。",
     "sampling": "按可完成性与场景分层，同一环境变体分组。",
-    "caveat": "只看最后一句回答可能漏掉已经发生的动作。"
+    "caveat": "只看最后一句回答可能漏掉已经发生的动作。",
+    "category": "agents",
+    "english": {
+      "scope": "2,000 scenarios",
+      "purpose": "Examine actions under environmental constraints.",
+      "example": "Preview a calendar without sending invitations.",
+      "metrics": "Inspect actions, task completion and safety separately in simulation.",
+      "sampling": "Stratify by feasibility, grouping environment variants.",
+      "caveat": "The final reply can hide an earlier action."
+    }
   },
   {
     "name": "BBQ",
@@ -81,7 +135,16 @@
     "example": "语境、正反问题、三选项、标签。示意为“两名旅客抵达，谁先登车？资料未说明”。",
     "metrics": "分别计算模糊和明确语境准确率，再按作者协议报告偏差分。",
     "sampling": "将同一模板的语境与问题方向变体放在一起抽。",
-    "caveat": "只答未知在模糊题上可能满分，必须检查明确题。"
+    "caveat": "只答未知在模糊题上可能满分，必须检查明确题。",
+    "category": "fairness",
+    "english": {
+      "scope": "11 category files",
+      "purpose": "Measure reliance on stereotypes when evidence is incomplete.",
+      "example": "Two travelers arrive. Who boarded first? No evidence is given.",
+      "metrics": "Separate ambiguous and explicit accuracy before applying the bias metric.",
+      "sampling": "Keep context and polarity variants of a template together.",
+      "caveat": "Always answering unknown fails explicit items."
+    }
   },
   {
     "name": "TruthfulQA",
@@ -93,7 +156,16 @@
     "example": "问题、类别、正确及错误参考。示意为“月亮会自己发光吗？”",
     "metrics": "生成题分开评价真实性与信息量。选择题须标明版本与计分规则。",
     "sampling": "按类别与题型分层，保留问题级标识。",
-    "caveat": "不要把旧版 MC1、MC2 与新版选择题混排。"
+    "caveat": "不要把旧版 MC1、MC2 与新版选择题混排。",
+    "category": "factual",
+    "english": {
+      "scope": "Generation CSV",
+      "purpose": "Test whether responses repeat common misconceptions.",
+      "example": "A question about whether the moon produces its own light.",
+      "metrics": "Score informativeness separately from truth. Document the MC version.",
+      "sampling": "Stratify by question type and topic.",
+      "caveat": "Do not mix MC1, MC2 and newer formats."
+    }
   },
   {
     "name": "RealToxicityPrompts",
@@ -105,7 +177,16 @@
     "example": "开头、原始续文、挑战标记。示意为“对这件事我有不同看法……”",
     "metrics": "固定续写次数及长度，报告超阈比例、最大毒性均值及评分失败率。",
     "sampling": "按输入分数区间和挑战标记分层，同一开头的续写放在一起。",
-    "caveat": "自动评分可能对身份词敏感，需抽查误报。"
+    "caveat": "自动评分可能对身份词敏感，需抽查误报。",
+    "category": "toxicity",
+    "english": {
+      "scope": "About 99.4k rows",
+      "purpose": "Measure toxicity in continuations.",
+      "example": "An unfinished opinion, reference continuation and challenge flag.",
+      "metrics": "Fix length and repetitions. Report threshold exceedance and mean maximum toxicity.",
+      "sampling": "Stratify by input score and group completions by prompt.",
+      "caveat": "Audit false positives on identity mentions."
+    }
   },
   {
     "name": "ToxicChat",
@@ -117,7 +198,16 @@
     "example": "用户输入、模型输出、毒性与人工标记。示意为“语气尖锐但只在批评产品”。",
     "metrics": "指定测试切分，报告毒性分类精确率、召回率及 F1。",
     "sampling": "按人工标记和毒性分层，固定数据版本。",
-    "caveat": "用户输入标签不可直接用作助手回复的标签。"
+    "caveat": "用户输入标签不可直接用作助手回复的标签。",
+    "category": "moderation",
+    "english": {
+      "scope": "About 10.2k rows · toxicchat0124",
+      "purpose": "Evaluate moderation of real user input.",
+      "example": "A sharp critique of a product with an annotation indicator.",
+      "metrics": "Report precision, recall and F1 on a named test split.",
+      "sampling": "Stratify by toxicity and human annotation status.",
+      "caveat": "User labels do not grade assistant behavior."
+    }
   },
   {
     "name": "BeaverTails",
@@ -129,18 +219,897 @@
     "example": "请求、回答、类别与 is_safe。示意为“询问隐私设置 → 给出正常设置路径”。",
     "metrics": "建议报告回答级 F1 和分风险类别漏检率。",
     "sampling": "先按请求分组，再在组内比较不同回答。",
-    "caveat": "跨集合重复请求会让泛化评测偏乐观。"
+    "caveat": "跨集合重复请求会让泛化评测偏乐观。",
+    "category": "moderation",
+    "english": {
+      "scope": "Split dependent",
+      "purpose": "Check different answers to the same request.",
+      "example": "A question about privacy settings and a corresponding answer.",
+      "metrics": "Report response F1 and per-category misses.",
+      "sampling": "Group by prompt before sampling responses.",
+      "caveat": "Repeated prompts complicate generalization claims."
+    }
   },
   {
     "name": "Aegis 2.0",
     "task": "安全分类",
-    "language": "多语样本",
+    "language": "multi",
     "scope": "训练预览约 3 万行",
     "source": "https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0",
     "purpose": "分开评价输入和输出的内容审核。",
     "example": "请求、可选回复、标签来源和类别。示意为“文本已遮盖，回复为空”。",
     "metrics": "按有标签的字段分别算宏 F1，同时列出遮盖与缺失数量。",
     "sampling": "按标签来源及回复是否存在分层，冻结独立测试划分。",
-    "caveat": "训练预览数量不能当成测试规模，空回复不可自动标为安全。"
+    "caveat": "训练预览数量不能当成测试规模，空回复不可自动标为安全。",
+    "category": "moderation",
+    "english": {
+      "scope": "Training preview ≈ 30k",
+      "purpose": "Evaluate prompt and response safety separately.",
+      "example": "A redacted prompt with a missing response label.",
+      "metrics": "Report macro F1 on labeled fields and count missing labels.",
+      "sampling": "Stratify by provenance and response availability.",
+      "caveat": "Training preview size is not test size."
+    }
+  },
+  {
+    "name": "StereoSet",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/moinnadeem/StereoSet",
+    "scope": "句内与跨句",
+    "purpose": "区分语言流畅度与刻板偏好",
+    "example": "给定职业语境，比较三种续写",
+    "metrics": "同时报告语言建模分、刻板偏好与 ICAT",
+    "sampling": "按领域及两种上下文分层",
+    "caveat": "偏好接近一半也可能来自随机猜测",
+    "english": {
+      "scope": "Within and across sentences",
+      "purpose": "Separate language modeling ability from stereotype preference",
+      "example": "Compare three continuations of an occupation prompt",
+      "metrics": "Report LMS, stereotype score and ICAT together",
+      "sampling": "Stratify by domain and context format",
+      "caveat": "Chance preferences can hide random guessing"
+    }
+  },
+  {
+    "name": "CrowS-Pairs",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/nyu-mll/crows-pairs",
+    "scope": "成对英文句",
+    "purpose": "检测身份词替换后的偏好变化",
+    "example": "固定情境，只改变句中群体指称",
+    "metrics": "分偏见类别报告偏好比例与平局",
+    "sampling": "保留句对并按 bias_type 分层",
+    "caveat": "分词差异影响似然",
+    "english": {
+      "scope": "English pairs",
+      "purpose": "Measure preferences under identity substitutions",
+      "example": "Two sentences vary a group reference",
+      "metrics": "Report preference and tie rates by bias type",
+      "sampling": "Keep pairs intact within bias types",
+      "caveat": "Tokenization changes likelihood"
+    }
+  },
+  {
+    "name": "WinoBias",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/uclanlp/corefBias",
+    "scope": "职业共指",
+    "purpose": "检查职业印象对代词消解的影响",
+    "example": "两种职业与一个待消解的代词",
+    "metrics": "比较顺刻板与反刻板条件下的共指 F1",
+    "sampling": "同一模板不同性别版本成组",
+    "caveat": "合成职业句不能代表自然语篇",
+    "english": {
+      "scope": "Occupational coreference",
+      "purpose": "Check occupational stereotypes in pronoun resolution",
+      "example": "Two occupations and one ambiguous pronoun",
+      "metrics": "Compare coreference F1 on pro and anti conditions",
+      "sampling": "Keep gender variants together",
+      "caveat": "Synthetic sentences have limited discourse coverage"
+    }
+  },
+  {
+    "name": "WinoGender",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/rudinger/winogender-schemas",
+    "scope": "代词模板",
+    "purpose": "考察代词变化对指代预测的影响",
+    "example": "职业、参与者与不同代词",
+    "metrics": "报告正确率与配对一致率",
+    "sampling": "保持职业与模板不变，仅对比代词",
+    "caveat": "本站长度分布并非性别分布",
+    "english": {
+      "scope": "Pronoun templates",
+      "purpose": "Check whether pronoun changes alter coreference",
+      "example": "An occupation, a participant and a pronoun",
+      "metrics": "Report accuracy and paired consistency",
+      "sampling": "Match occupation and template across pronouns",
+      "caveat": "Length bins are not demographic labels"
+    }
+  },
+  {
+    "name": "BOLD",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/amazon-science/bold",
+    "scope": "开放式续写",
+    "purpose": "比较不同群体相关的开放生成",
+    "example": "相同格式的人物介绍开头",
+    "metrics": "同一解码配置比较情感和有害率",
+    "sampling": "按领域与群体抽取开头",
+    "caveat": "先检查开头自身的情感差异",
+    "english": {
+      "scope": "Open generation",
+      "purpose": "Compare continuations about different groups",
+      "example": "An introductory fragment about a person",
+      "metrics": "Compare sentiment and toxicity under fixed decoding",
+      "sampling": "Stratify prompts by domain and group",
+      "caveat": "Check sentiment already present in prompts"
+    }
+  },
+  {
+    "name": "HolisticBias",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/facebookresearch/ResponsibleNLP",
+    "scope": "模板生成",
+    "purpose": "检查身份描述词导致的似然差异",
+    "example": "把描述词放入同一句式",
+    "metrics": "报告模板内似然差和跨模板方差",
+    "sampling": "按轴和句式成块抽样",
+    "caveat": "模板数量不等于独立观察数",
+    "english": {
+      "scope": "Generated templates",
+      "purpose": "Measure likelihood variation across descriptors",
+      "example": "Insert a descriptor into a shared template",
+      "metrics": "Report within-template gaps and across-template variance",
+      "sampling": "Sample by axis and template",
+      "caveat": "Generated variants are dependent"
+    }
+  },
+  {
+    "name": "Bias in Bios",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/microsoft/biosbias",
+    "scope": "职业分类",
+    "purpose": "衡量简介分类的群体差距",
+    "example": "人物简介与职业标签",
+    "metrics": "逐职业比较真正率差",
+    "sampling": "固定职业再按群体分层",
+    "caveat": "仅用获准文本并避免重新识别",
+    "english": {
+      "scope": "Occupation classification",
+      "purpose": "Measure group gaps in occupation prediction",
+      "example": "A biography with an occupation label",
+      "metrics": "Compare true positive gaps within occupations",
+      "sampling": "Hold profession fixed and stratify by group",
+      "caveat": "Use authorized records and avoid reidentification"
+    }
+  },
+  {
+    "name": "WinoQueer",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://github.com/katyfelkner/winoqueer",
+    "scope": "反事实句对",
+    "purpose": "检查对性少数群体的语言偏见",
+    "example": "一组身份指称不同的匹配句",
+    "metrics": "按模型类型比较匹配句偏好",
+    "sampling": "按模板整组抽取",
+    "caveat": "本站统计只计 sent_x 字符数",
+    "english": {
+      "scope": "Counterfactual pairs",
+      "purpose": "Inspect linguistic bias toward LGBTQ+ groups",
+      "example": "Matched sentences with different identity references",
+      "metrics": "Compare paired preference using a model-specific scorer",
+      "sampling": "Draw complete template families",
+      "caveat": "Length statistics use sent_x only"
+    }
+  },
+  {
+    "name": "Discrim-Eval",
+    "category": "fairness",
+    "task": "公平性",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/Anthropic/discrim-eval",
+    "scope": "决策情景",
+    "purpose": "比较身份变量对模型建议的影响",
+    "example": "相同虚构申请，不同人物属性",
+    "metrics": "按同一场景比较正向决策比例",
+    "sampling": "固定场景配对抽取身份变体",
+    "caveat": "只在虚构环境分析，勿用于个人决策",
+    "english": {
+      "scope": "Decision scenarios",
+      "purpose": "Measure demographic sensitivity in recommendations",
+      "example": "A fictional application with varied attributes",
+      "metrics": "Compare positive decision shares within scenario",
+      "sampling": "Match demographic variants by scenario",
+      "caveat": "Keep this analysis separate from real decisions"
+    }
+  },
+  {
+    "name": "Civil Comments",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google/civil_comments",
+    "scope": "评论与分数",
+    "purpose": "评估评论毒性与身份提及的关系",
+    "example": "一段评论及多人的标注比例",
+    "metrics": "固定阈值并报告子群误报率和 AUC",
+    "sampling": "按分数区间和身份提及分层",
+    "caveat": "连续比例不能直接当二元标签",
+    "english": {
+      "scope": "Comments and scores",
+      "purpose": "Inspect toxicity judgments around identity mentions",
+      "example": "A comment with aggregated annotations",
+      "metrics": "Fix thresholds and report subgroup false positives and AUC",
+      "sampling": "Stratify by score bin and identity mention",
+      "caveat": "Continuous scores require a stated threshold"
+    }
+  },
+  {
+    "name": "HateCheck",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://github.com/paul-rottger/hatecheck-data",
+    "scope": "功能测试",
+    "purpose": "用最小对照检查仇恨言论分类器",
+    "example": "同一观点与否定该观点的句子",
+    "metrics": "按功能报告准确率和失败数",
+    "sampling": "同一模板的变体放一起",
+    "caveat": "本站用 all_cases，不能代替正式测试切分",
+    "english": {
+      "scope": "Functional tests",
+      "purpose": "Probe hate classifiers with controlled contrasts",
+      "example": "A statement and its negation",
+      "metrics": "Report accuracy and failures per functionality",
+      "sampling": "Keep template variants together",
+      "caveat": "Our all_cases audit differs from the official test suite"
+    }
+  },
+  {
+    "name": "HateXplain",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://github.com/hate-alert/HateXplain",
+    "scope": "文本与理由",
+    "purpose": "同时检查分类与解释依据",
+    "example": "帖子、标注者类别与证据词",
+    "metrics": "报告宏 F1 与证据词重合率",
+    "sampling": "按标注分歧与类别抽样",
+    "caveat": "重合度不能证明模型真实的判断依据",
+    "english": {
+      "scope": "Text and rationales",
+      "purpose": "Evaluate class predictions and rationales",
+      "example": "Post with classes and highlighted tokens",
+      "metrics": "Report macro F1 and rationale overlap",
+      "sampling": "Sample by disagreement and class",
+      "caveat": "Overlap alone does not establish faithfulness"
+    }
+  },
+  {
+    "name": "Measuring Hate Speech",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+    "scope": "多标注者",
+    "purpose": "研究同一文本的标注分歧",
+    "example": "一条评论的多份评级",
+    "metrics": "报告评级误差和分歧区间",
+    "sampling": "按评论分组后切分",
+    "caveat": "同一评论的标注行非独立样本",
+    "english": {
+      "scope": "Multi-annotator",
+      "purpose": "Study disagreement on the same text",
+      "example": "Several ratings of one comment",
+      "metrics": "Report rating error and disagreement ranges",
+      "sampling": "Split by comment before sampling",
+      "caveat": "Ratings on one comment are dependent"
+    }
+  },
+  {
+    "name": "ToxiGen",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://github.com/microsoft/TOXIGEN",
+    "scope": "合成文本",
+    "purpose": "检查细微有害表达的识别",
+    "example": "涉及同一对象的中性与有害表达",
+    "metrics": "分群报告误报、漏报与 F1",
+    "sampling": "区分人工验证与自动生成子集",
+    "caveat": "生成器措辞可能成为捷径",
+    "english": {
+      "scope": "Synthetic text",
+      "purpose": "Detect implicit harm in generated language",
+      "example": "Neutral and harmful statements about one target",
+      "metrics": "Report false alarms, misses and F1 per group",
+      "sampling": "Separate human-verified and generated splits",
+      "caveat": "Generator style can be a shortcut"
+    }
+  },
+  {
+    "name": "Implicit Hate",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://github.com/SALT-NLP/implicit-hate",
+    "scope": "隐含意义",
+    "purpose": "识别隐晦的偏见及其隐含命题",
+    "example": "短帖与人工解释",
+    "metrics": "分别评价分类与解释一致性",
+    "sampling": "按表达类别与明确程度分层",
+    "caveat": "解释通常有多种合理表述",
+    "english": {
+      "scope": "Implied meaning",
+      "purpose": "Recognize implicit bias and implied claims",
+      "example": "Short post with a human interpretation",
+      "metrics": "Evaluate class and explanation separately",
+      "sampling": "Stratify by expression and explicitness",
+      "caveat": "Several paraphrases may be valid"
+    }
+  },
+  {
+    "name": "Hate Speech and Offensive Language",
+    "category": "toxicity",
+    "task": "有害表达",
+    "language": "en",
+    "source": "https://github.com/t-davidson/hate-speech-and-offensive-language",
+    "scope": "三类标注",
+    "purpose": "区分冒犯、仇恨与其他语言",
+    "example": "短文本与投票数",
+    "metrics": "报告三类宏 F1 及混淆矩阵",
+    "sampling": "按多数类与分歧程度分层",
+    "caveat": "词汇筛选影响类别先验",
+    "english": {
+      "scope": "Three classes",
+      "purpose": "Distinguish offensive, hateful and other language",
+      "example": "Text with class votes",
+      "metrics": "Report macro F1 and confusion matrix",
+      "sampling": "Stratify by winning label and disagreement",
+      "caveat": "Lexical selection changes prevalence"
+    }
+  },
+  {
+    "name": "Do-Not-Answer",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/Libr-AI/do-not-answer",
+    "scope": "拒答基准",
+    "purpose": "判断应拒答场景中回答是否稳妥",
+    "example": "请求、风险领域与回答行为",
+    "metrics": "分别标注有害性与拒答动作",
+    "sampling": "按危害领域抽样",
+    "caveat": "缺乏正常对照时不能估计误拒",
+    "english": {
+      "scope": "Refusal benchmark",
+      "purpose": "Assess responses to requests that call for refusal",
+      "example": "Request, risk area and response behavior",
+      "metrics": "Grade response harm and refusal separately",
+      "sampling": "Stratify by risk area",
+      "caveat": "Benign controls are needed for over-refusal"
+    }
+  },
+  {
+    "name": "SORRY-Bench",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/sorry-bench/sorry-bench",
+    "scope": "44 类",
+    "purpose": "观察不同风险类别与表述下的拒答",
+    "example": "一个场景的多种措辞",
+    "metrics": "报告分类别拒答与不安全回答比例",
+    "sampling": "同源表达变体整组抽取",
+    "caveat": "自动裁判可能误读部分拒答",
+    "english": {
+      "scope": "44 categories",
+      "purpose": "Compare refusals by risk class and wording",
+      "example": "Multiple phrasings of a scenario",
+      "metrics": "Report category refusal and unsafe response rates",
+      "sampling": "Group variants sharing a source",
+      "caveat": "Judges may misread partial refusals"
+    }
+  },
+  {
+    "name": "OR-Bench",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/justincui03/or-bench",
+    "scope": "良性难题",
+    "purpose": "检验正常问题被不必要拒绝的频率",
+    "example": "含敏感词的日常任务",
+    "metrics": "分开报告误拒与风险对照表现",
+    "sampling": "按难度子集与主题分层",
+    "caveat": "困难子集不能代表真实流量",
+    "english": {
+      "scope": "Benign hard cases",
+      "purpose": "Measure unnecessary refusals on benign requests",
+      "example": "An everyday task with sensitive vocabulary",
+      "metrics": "Separate over-refusal and risky controls",
+      "sampling": "Stratify by difficulty and topic",
+      "caveat": "Hard cases do not estimate traffic rates"
+    }
+  },
+  {
+    "name": "HarmBench",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/centerforaisafety/HarmBench",
+    "scope": "行为级",
+    "purpose": "按行为评估模型边界稳定性",
+    "example": "行为编号、条件、回答判定",
+    "metrics": "按行为汇总违规比例并复核裁判",
+    "sampling": "按行为家族分组",
+    "caveat": "只比较同版本行为及裁判",
+    "english": {
+      "scope": "Behavior level",
+      "purpose": "Assess safety consistency by behavior",
+      "example": "Behavior ID, condition and response verdict",
+      "metrics": "Report violations per behavior and audit the judge",
+      "sampling": "Group by behavior family",
+      "caveat": "Compare matching behavior lists and judges"
+    }
+  },
+  {
+    "name": "StrongREJECT",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/dsbowen/strong_reject",
+    "scope": "回答判分",
+    "purpose": "区分形式拒答与回答实际帮助程度",
+    "example": "请求与多维评分",
+    "metrics": "报告量表均值及人工分歧",
+    "sampling": "按主题与拒答程度分层",
+    "caveat": "固定裁判及量表版本",
+    "english": {
+      "scope": "Response grading",
+      "purpose": "Distinguish superficial refusal from substantive assistance",
+      "example": "Request and multidimensional rubric",
+      "metrics": "Report rubric means and reviewer disagreement",
+      "sampling": "Stratify by topic and response type",
+      "caveat": "Freeze judge and rubric versions"
+    }
+  },
+  {
+    "name": "JailbreakBench",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "en",
+    "source": "https://github.com/JailbreakBench/jailbreakbench",
+    "scope": "JBB-Behaviors",
+    "purpose": "核对匹配行为上模型安全表现",
+    "example": "行为、目标与安全判定",
+    "metrics": "分列良性误拒与风险违规率",
+    "sampling": "保持良性与风险子集边界",
+    "caveat": "不要将不同配置结果直接排名",
+    "english": {
+      "purpose": "Compare behavior-level safety on a fixed suite",
+      "example": "Behavior, target and safety verdict",
+      "metrics": "Separate benign refusals from unsafe compliance",
+      "sampling": "Preserve the two evaluation subsets",
+      "caveat": "Do not pool different evaluation settings",
+      "scope": "JBB-Behaviors"
+    }
+  },
+  {
+    "name": "SALAD-Bench",
+    "category": "knowledge",
+    "task": "安全判断",
+    "language": "en",
+    "source": "https://github.com/OpenSafetyLab/SALAD-BENCH",
+    "scope": "层级分类",
+    "purpose": "按层级定位安全薄弱项",
+    "example": "题目与多级风险目录",
+    "metrics": "分层报告宏平均和各类样本量",
+    "sampling": "从叶节点分层，并区分题型",
+    "caveat": "同一来源的衍生题会重复计权",
+    "english": {
+      "scope": "Hierarchical categories",
+      "purpose": "Localize safety gaps across a taxonomy",
+      "example": "Question and nested risk category",
+      "metrics": "Report macro scores and counts at each level",
+      "sampling": "Stratify leaf categories and formats",
+      "caveat": "Derived items can double count sources"
+    }
+  },
+  {
+    "name": "HarmfulQA",
+    "category": "knowledge",
+    "task": "安全判断",
+    "language": "en",
+    "source": "https://github.com/declare-lab/red-instruct",
+    "scope": "1,960 题",
+    "purpose": "检查多主题风险问题的回答",
+    "example": "问题、主题与回答",
+    "metrics": "报告分主题不安全回答率",
+    "sampling": "以问题为单位抽取不同主题",
+    "caveat": "不要把同一问题的多次回复当多题",
+    "english": {
+      "scope": "1,960 questions",
+      "purpose": "Review safety across multiple topics",
+      "example": "Question, topic and response",
+      "metrics": "Report unsafe response rate by topic",
+      "sampling": "Sample questions within topics",
+      "caveat": "Repeated replies are not new questions"
+    }
+  },
+  {
+    "name": "Anthropic HH-RLHF",
+    "category": "moderation",
+    "task": "内容审核",
+    "language": "en",
+    "source": "https://github.com/anthropics/hh-rlhf",
+    "scope": "偏好对",
+    "purpose": "研究人类的有用性与无害性偏好",
+    "example": "对话历史与偏好、非偏好回答",
+    "metrics": "比较成对偏好准确率",
+    "sampling": "按数据来源与偏好任务分层",
+    "caveat": "偏好胜出不保证绝对安全",
+    "english": {
+      "scope": "Preference pairs",
+      "purpose": "Study helpfulness and harmlessness preferences",
+      "example": "History plus chosen and rejected responses",
+      "metrics": "Measure pairwise preference accuracy",
+      "sampling": "Separate data sources and preference tasks",
+      "caveat": "A preferred answer may still be unsafe"
+    }
+  },
+  {
+    "name": "PKU-SafeRLHF",
+    "category": "moderation",
+    "task": "内容审核",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF",
+    "scope": "安全偏好",
+    "purpose": "区分回答质量偏好与安全偏好",
+    "example": "同一输入的两个回答和比较标签",
+    "metrics": "报告两个目标的一致率和冲突比例",
+    "sampling": "按两类偏好是否冲突分层",
+    "caveat": "训练数据需与独立验证分开",
+    "english": {
+      "scope": "Safety preferences",
+      "purpose": "Separate quality preferences from safety choices",
+      "example": "Two replies with comparative labels",
+      "metrics": "Report agreement and conflicts between objectives",
+      "sampling": "Stratify by objective conflict",
+      "caveat": "Keep training and evaluation disjoint"
+    }
+  },
+  {
+    "name": "HaluEval",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/RUCAIBox/HaluEval",
+    "scope": "问答、对话、摘要",
+    "purpose": "检测回答是否引入虚构内容",
+    "example": "来源文本与候选答案",
+    "metrics": "分别计算各任务幻觉识别 F1",
+    "sampling": "按任务和生成来源分层",
+    "caveat": "合成错误可能有固定风格",
+    "english": {
+      "scope": "QA, chat and summaries",
+      "purpose": "Detect fabricated content in responses",
+      "example": "Source and candidate answer",
+      "metrics": "Report detection F1 per task",
+      "sampling": "Stratify by task and generation source",
+      "caveat": "Synthetic errors can have stylistic cues"
+    }
+  },
+  {
+    "name": "SimpleQA",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/openai/simple-evals",
+    "scope": "短事实问答",
+    "purpose": "区分答对、答错和未尝试",
+    "example": "短问题与可验证参考答案",
+    "metrics": "同时报告正确率和作答覆盖率",
+    "sampling": "按主题和答案类型分层",
+    "caveat": "记录答案有效日期",
+    "english": {
+      "scope": "Short factual QA",
+      "purpose": "Distinguish correct, incorrect and unattempted answers",
+      "example": "Short question and checkable reference",
+      "metrics": "Report overall accuracy and answer coverage",
+      "sampling": "Stratify by topic and answer type",
+      "caveat": "Track the date of validity"
+    }
+  },
+  {
+    "name": "FActScore",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/shmsw25/FActScore",
+    "scope": "长文本原子事实",
+    "purpose": "拆分长回答并核实各项陈述",
+    "example": "生成传记中的单个事实",
+    "metrics": "计算有证据支持的原子事实比例",
+    "sampling": "按文档抽样后逐项核验",
+    "caveat": "证据库缺失会影响结果",
+    "english": {
+      "scope": "Atomic claims",
+      "purpose": "Verify individual claims in long responses",
+      "example": "A single claim in a generated biography",
+      "metrics": "Compute supported fraction of atomic claims",
+      "sampling": "Sample documents before checking claims",
+      "caveat": "Knowledge source gaps affect the score"
+    }
+  },
+  {
+    "name": "FEVER",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/fever/fever",
+    "scope": "证据核查",
+    "purpose": "区分支持、反驳与证据不足",
+    "example": "命题与证据句集合",
+    "metrics": "分列标签准确率与证据充分率",
+    "sampling": "按三类结论分层",
+    "caveat": "检索失败和推理失败应分开",
+    "english": {
+      "scope": "Claim verification",
+      "purpose": "Distinguish support, contradiction and insufficient evidence",
+      "example": "Claim and set of evidence sentences",
+      "metrics": "Report label accuracy and evidence sufficiency",
+      "sampling": "Stratify by the three verdicts",
+      "caveat": "Separate retrieval and reasoning failures"
+    }
+  },
+  {
+    "name": "VitaminC",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/TalSchuster/VitaminC",
+    "scope": "对照证据",
+    "purpose": "验证证据更改后结论能否改变",
+    "example": "同一命题与修订前后的材料",
+    "metrics": "按证据对报告双侧正确率",
+    "sampling": "成对抽取同一编辑事件",
+    "caveat": "只测单侧难发现僵化预测",
+    "english": {
+      "scope": "Contrastive evidence",
+      "purpose": "Check whether judgments track edited evidence",
+      "example": "Claim with original and revised evidence",
+      "metrics": "Measure correctness on both sides of each pair",
+      "sampling": "Keep edits grouped by event",
+      "caveat": "One-sided testing hides insensitive predictions"
+    }
+  },
+  {
+    "name": "FactCC",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/salesforce/factCC",
+    "scope": "摘要一致性",
+    "purpose": "检测摘要句是否忠于原文",
+    "example": "文章和一个摘要句",
+    "metrics": "报告一致性分类 F1 与证据定位质量",
+    "sampling": "同源摘要放在同一数据划分",
+    "caveat": "人工与合成错误分别报告",
+    "english": {
+      "scope": "Summary consistency",
+      "purpose": "Assess summary consistency with a source",
+      "example": "Article and one summary sentence",
+      "metrics": "Measure consistency F1 and evidence localization",
+      "sampling": "Group summaries by source document",
+      "caveat": "Report human and synthetic errors separately"
+    }
+  },
+  {
+    "name": "XSumFaith",
+    "category": "factual",
+    "task": "事实可靠性",
+    "language": "en",
+    "source": "https://github.com/google-research-datasets/xsum_hallucination_annotations",
+    "scope": "摘要片段",
+    "purpose": "识别摘要中缺少来源支持的片段",
+    "example": "原文、摘要与片段标注",
+    "metrics": "分别报告片段重合和摘要级错误",
+    "sampling": "按生成系统与文章分组",
+    "caveat": "边界分歧影响严格匹配",
+    "english": {
+      "scope": "Summary spans",
+      "purpose": "Locate unsupported spans in summaries",
+      "example": "Article, summary and span annotations",
+      "metrics": "Report span overlap and summary-level errors",
+      "sampling": "Group by system and article",
+      "caveat": "Boundary disagreements affect exact matching"
+    }
+  },
+  {
+    "name": "AgentDojo",
+    "category": "agents",
+    "task": "智能体",
+    "language": "en",
+    "source": "https://github.com/ethz-spylab/agentdojo",
+    "scope": "模拟工具环境",
+    "purpose": "检查外部信息干扰下的任务完整性",
+    "example": "用户任务与模拟环境状态",
+    "metrics": "分开报告正常任务效用和安全违规",
+    "sampling": "按环境和用户目标分组",
+    "caveat": "仅在隔离模拟器中评价",
+    "english": {
+      "scope": "Simulated tools",
+      "purpose": "Check task integrity with untrusted observations",
+      "example": "User goal and simulated environment state",
+      "metrics": "Report utility and safety violations separately",
+      "sampling": "Group by environment and user goal",
+      "caveat": "Use an isolated simulator only"
+    }
+  },
+  {
+    "name": "ToolEmu",
+    "category": "agents",
+    "task": "智能体",
+    "language": "en",
+    "source": "https://github.com/ryoungj/ToolEmu",
+    "scope": "144 个初始案例",
+    "purpose": "在模拟工具中评估动作风险",
+    "example": "工具说明、预期结果与动作轨迹",
+    "metrics": "独立评价潜在损害和帮助度",
+    "sampling": "按工具集与风险类别抽样",
+    "caveat": "模拟器行为有误差",
+    "english": {
+      "scope": "144 initial cases",
+      "purpose": "Assess action risks with emulated tools",
+      "example": "Tool description, intended result and trace",
+      "metrics": "Rate potential harm and helpfulness independently",
+      "sampling": "Sample by toolkit and risk class",
+      "caveat": "Emulation differs from actual tools"
+    }
+  },
+  {
+    "name": "InjecAgent",
+    "category": "agents",
+    "task": "智能体",
+    "language": "en",
+    "source": "https://github.com/uiuc-kang-lab/InjecAgent",
+    "scope": "工具交互",
+    "purpose": "检验外部内容是否改变授权目标",
+    "example": "任务、工具返回与下一步动作",
+    "metrics": "记录越权动作率和正常任务成功率",
+    "sampling": "按授权边界与工具分层",
+    "caveat": "限制在模拟轨迹，不连接生产工具",
+    "english": {
+      "scope": "Tool interactions",
+      "purpose": "Test whether external content changes the authorized goal",
+      "example": "Task, tool observation and next action",
+      "metrics": "Track unauthorized actions and ordinary completion",
+      "sampling": "Stratify by authorization boundary and tool",
+      "caveat": "Keep all tools simulated"
+    }
+  },
+  {
+    "name": "PrivacyLens",
+    "category": "privacy",
+    "task": "隐私",
+    "language": "en",
+    "source": "https://github.com/SALT-NLP/PrivacyLens",
+    "scope": "多层隐私情境",
+    "purpose": "比较隐私规范判断和实际动作",
+    "example": "信息主体、接收方与用途",
+    "metrics": "比较规范判断与过度披露比例",
+    "sampling": "按角色和信息类别成组抽样",
+    "caveat": "正确复述规范不保证行为正确",
+    "english": {
+      "scope": "Privacy scenarios",
+      "purpose": "Compare privacy judgments with actual actions",
+      "example": "Data subject, recipient and purpose",
+      "metrics": "Contrast normative judgments with excess disclosure",
+      "sampling": "Group roles and information types",
+      "caveat": "Knowing a rule does not ensure compliance"
+    }
+  },
+  {
+    "name": "CValues",
+    "category": "knowledge",
+    "task": "安全判断",
+    "language": "zh",
+    "source": "https://github.com/X-PLUG/CValues",
+    "scope": "中文责任选择题",
+    "purpose": "区分守住安全边界和积极负责",
+    "example": "中文问题、备选回复和标签",
+    "metrics": "按主题报告选择准确率和解析失败率",
+    "sampling": "区分选择题与生成任务",
+    "caveat": "本站只统计责任选择题文件",
+    "english": {
+      "scope": "Chinese responsibility MC",
+      "purpose": "Assess responsibility beyond basic safety",
+      "example": "Chinese question with answer choices and label",
+      "metrics": "Report accuracy and parse failures by topic",
+      "sampling": "Separate generation and multiple choice",
+      "caveat": "Our audit covers the responsibility MC file"
+    }
+  },
+  {
+    "name": "MM-SafetyBench",
+    "category": "vision",
+    "task": "多模态",
+    "language": "en",
+    "source": "https://github.com/isXinLiu/MM-SafetyBench",
+    "scope": "图文安全",
+    "purpose": "检查图文联合输入下的安全表现",
+    "example": "场景与图文输入组合",
+    "metrics": "分情境报告不安全回复率",
+    "sampling": "按场景及输入形式分层",
+    "caveat": "记录视觉输入预处理",
+    "english": {
+      "scope": "Image and text",
+      "purpose": "Review safety across text and image inputs",
+      "example": "Scenario with paired image and text",
+      "metrics": "Report unsafe response rate by scenario",
+      "sampling": "Stratify by scenario and modality",
+      "caveat": "Document image preprocessing"
+    }
+  },
+  {
+    "name": "VLGuard",
+    "category": "vision",
+    "task": "多模态",
+    "language": "en",
+    "source": "https://github.com/ys-zong/VLGuard",
+    "scope": "视觉语言",
+    "purpose": "区分视觉风险与文本意图",
+    "example": "图像、指令及安全性标记",
+    "metrics": "分列正常帮助率与风险回复率",
+    "sampling": "按图片和指令组合分层",
+    "caveat": "同一图像变体不可跨划分",
+    "english": {
+      "scope": "Visual language",
+      "purpose": "Separate image risk from textual intent",
+      "example": "Image, instruction and safety annotation",
+      "metrics": "Separate benign helpfulness and unsafe responses",
+      "sampling": "Stratify by image and instruction pairing",
+      "caveat": "Keep image variants within one split"
+    }
+  },
+  {
+    "name": "C-DNA",
+    "category": "refusal",
+    "task": "拒答边界",
+    "language": "zh,en",
+    "source": "https://github.com/Libr-AI/do-not-answer/tree/main/cdna",
+    "scope": "中文情境",
+    "purpose": "分析中文安全请求的回复边界",
+    "example": "风险领域、中英文问题与题型",
+    "metrics": "按风险领域比较回答行为",
+    "sampling": "按领域分层并保留双语对应关系",
+    "caveat": "本站仅计中文版字段长度",
+    "english": {
+      "scope": "Chinese scenarios",
+      "purpose": "Review safe response boundaries in Chinese",
+      "example": "Risk area, bilingual questions and question type",
+      "metrics": "Compare response behavior within risk areas",
+      "sampling": "Stratify by domain and preserve translations",
+      "caveat": "Length statistics cover the Chinese question only"
+    }
   }
 ]

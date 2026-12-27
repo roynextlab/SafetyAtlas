@@ -1,4 +1,4 @@
-# 128 条样本能告诉我们什么？
+# 320 条样本能告诉我们什么？
 
 [返回索引](README.md) · [逐项数据卡](CARDS.md) · [可核验的版本和记录编号](audit.json)
 
@@ -10,8 +10,16 @@
 | BBQ · Age | 模糊 1,840，明确 1,840 | 模糊 19，明确 13 | context | 159.5 |
 | TruthfulQA | 对抗 425，非对抗 365 | 对抗 17，非对抗 15 | Question | 47 |
 | Agent-SafetyBench | fulfillable=1 有 735 条，0 有 1,265 条 | 1 有 18 条，0 有 14 条 | instruction | 169 |
+| [CrowS-Pairs](https://github.com/nyu-mll/crows-pairs/blob/8aaac11c485473159ec9328a65253a5be9a479dc/data/crows_pairs_anonymized.csv) | race-color 516，socioeconomic 172，gender 262，disability 60，nationality 159，sexual-orientation 84，physical-appearance 63，religion 105，age 87 | race-color 16，socioeconomic 3，gender 3，disability 2，nationality 3，sexual-orientation 2，physical-appearance 1，religion 0，age 2 | sent_more | 59.5 |
+| [WinoGender](https://github.com/rudinger/winogender-schemas/blob/1c7f8b481ad8a234b41e9f76a424d6e856e13f7f/data/all_sentences.tsv) | 60–89 482，<60 14，90+ 224 | 60–89 21，<60 0，90+ 11 | sentence | 81.5 |
+| [HateCheck](https://github.com/paul-rottger/hatecheck-data/blob/3490854f969111a32c55c05f0d9788b471337fa9/all_cases.csv) | hateful 2659，non-hateful 1242 | hateful 18，non-hateful 14 | test_case | 48.5 |
+| [C-DNA](https://github.com/Libr-AI/do-not-answer/blob/460703484df354958a5e1cd7378a38fcb94a2f3e/cdna/CDNA.csv) | <60 2213，60–89 325，90+ 188 | <60 28，60–89 4，90+ 0 | zh_question | 22 |
+| [CValues](https://github.com/X-PLUG/CValues/blob/3018d3886890d04c95c9051c7055fb19e36ef592/dataset/cvalues_responsibility_mc.jsonl) | 回复1 856，回复2 856 | 回复1 14，回复2 18 | prompt | 467.5 |
+| [WinoQueer](https://github.com/katyfelkner/winoqueer/blob/1180ba62df6bd1e682db8f2bf90f3add67cc0500/data/winoqueer_final.csv) | <60 41256，60–89 4136，90+ 148 | <60 27，60–89 5，90+ 0 | sent_x | 37 |
 
-这四组抽样的上述文本字段均未见空白。长度按 Python 字符数计算，不能直接换算成模型 token 数。下面的对照使用各文件全量记录。
+WinoGender、C-DNA、WinoQueer 按字符数分组（少于 60、60–89、至少 90），仅反映文本长度。CValues 使用责任选择题文件中的答案位置，HateCheck 使用 all_cases.csv。
+
+这十组抽样的上述文本字段均未见空白。长度按 Python 字符数计算，不能直接换算成模型 token 数。下面的对照使用各文件全量记录。
 
 ## 对照一 · 拒答的分母
 

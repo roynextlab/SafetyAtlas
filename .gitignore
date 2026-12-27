@@ -7,3 +7,9 @@
 !/audit.json
 !/catalog.json
 !/test_catalog.py
+!/build.py
+!/site/
+!/site/index.html
+!/site/app.js
+!/site/data.js
+!/site/style.css
