@@ -85,3 +85,7 @@ footer{padding:26px 0 40px}
 .scopeNote{border-left:3px solid #ada5eb;padding-left:11px;font-size:13px;color:var(--mid);margin:10px 0}
 .tabs{flex-wrap:wrap;gap:5px 15px}
 @media(max-width:760px){#filters select{max-width:calc(50% - 5px);flex:1 1 42%;padding:8px 4px}#coverage{width:48%;font-size:11px}#guide{font-size:12px;padding:10px}#stats{flex-wrap:wrap}.tabs{gap:4px 10px;font-size:12px}.chips{gap:4px}.line>a{flex-shrink:0}}
+
+#pilot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#302866;color:white;border-radius:12px;padding:14px 18px;margin:0 0 12px}
+#pilot b{color:#9ce8da;letter-spacing:1px}
+#pilot span+span{color:#e3e0ff;font-size:13px}
