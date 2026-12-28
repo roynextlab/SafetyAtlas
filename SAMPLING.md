@@ -1,8 +1,29 @@
-# 320 条样本能告诉我们什么？
+# 抽样方法与观察 · Sampling protocol
 
 [返回索引](README.md) · [逐项数据卡](CARDS.md) · [可核验的版本和记录编号](audit.json)
 
-本次只做结构抽检和两个常量规则对照。每份文件独立初始化随机种子 42，从解析后的记录序号中不放回抽取 32 条，按原顺序排列。编号从 1 开始，不计 CSV 表头。BBQ 只读 Age 文件，TruthfulQA 只读指定版本的主 CSV，不将行数外推到其他版本。
+## 覆盖范围 / Coverage
+
+[逐项比较 122 份分布](DISTRIBUTIONS.md) · [风险与指标](FRAMEWORK.md)
+
+124 项资源中有 122 项提供结构抽检，共 3,904 行。SORRY-Bench 未取得合适的可复核公开样本，AgentDojo 的交互模拟环境没有纳入静态行抽检。不同版本、同源衍生集和相邻可靠性任务可能重叠，不把行数解释为独立题数。
+
+- 26 项读取固定版本的完整文件或明确子集，共 118,918 个可选单元。StereoSet 选 intersentence，BOLD 展开 profession 文件中的提示，CatQA 与 HarmfulQA 依次展开两级类别。一个文件不能代表整个项目。
+- 96 项取自 [Hugging Face Dataset Viewer](https://huggingface.co/docs/dataset-viewer/en/first_rows) 公开预览，共 8,907 个合格单元。过滤计长字段缺失或标记截断的记录，保留空字符串并报告样本空白数。WebLINX 的 41 条中合格 32 条，Scruples 的 88 条中合格 83 条。窗口可能按类别排序，比例不能推断分片或整个数据集。
+- 67 项统计类别、分数、答案位置等字段，55 项用字符长度区间。长度和标签都不是模型得分。数字标签遵循各来源定义。列表和对象按 UTF-8 可读、键排序、无多余空格的 JSON 表示计字符数。只有计长字段和所选分组字段参与统计，不分析图像像素。
+- HF 条目含社区镜像或衍生配置，版本及分片见数据卡和 audit.json。以抽样源为准，不保证与项目主页版本一致。预览 API 读取当时的可用版本，记录 X-Revision 与所选字段指纹。上游变更后旧窗口未必可重新取得。
+
+Across 122 audited resources, 26 frames are pinned files or slices and 96 are ordered public previews. Draw 32 eligible rows without replacement using a fresh Python Random(42) per frame. Row numbers start at one and refer to parsed records before preview exclusions. Structured fields use compact sorted JSON. Source revisions and fingerprints help detect drift. Mirrors may differ from original releases. The 3,904 observations do not represent independent questions or model judgments.
+
+## 观察 / Findings
+
+19 项的样本没有覆盖统计范围内的所有取值。SafetyBench 中文文件中，32 条覆盖 7 类中的 6 类，总变差距离为 21.9%。Gretel Finance PII 的 79 条预览中有 7 个语言取值，32 条只覆盖 6 个。正式评测可按稀有类别补抽，单独保留原始随机样本，按目标总体权重汇总。无法获得目标权重时报告分组结果。
+
+Nineteen samples omit at least one observed group. SafetyBench covers six of seven categories in the Chinese file. Keep any stratified top-up separate and report group results when population weights are unknown.
+
+## 首批十份文件的对照
+
+每份文件独立初始化随机种子 42，从解析后的记录序号中不放回抽取 32 条，按原顺序排列。编号从 1 开始，不计 CSV 表头。BBQ 只读 Age 文件，TruthfulQA 只读指定版本的主 CSV，不将行数外推到其他版本。
 
 | 指定文件 | 文件内分布 | 32 条抽样分布 | 计长字段 | 字符数中位数 |
 | --- | --- | --- | --- | ---: |
@@ -40,13 +61,17 @@ Agent-SafetyBench 的 32 条样本中，标为可完成的占 56.25%，但完整
 | 评分 | 政策版本、裁判版本、人工分歧、分层分子和分母 |
 | 结论 | 适用人群、未覆盖风险、下一轮需要的对照 |
 
-## 复现
+## 复现 / Reproduction
 
-在 Python 3.9+ 和已配置 GitHub CLI 的环境中运行。脚本通过 GitHub 读取十个固定版本的公开数据文件，在内存中解析，输出汇总和行号。不需要模型服务，也不会自动调用模型。若不希望接触原始内容，直接查看已生成的统计即可。
+Python 3.9+。离线检查运行前两条命令。后四条是可选联网复核，GitHub 文件复核依赖已配置的 GitHub CLI。检查原始数据访问条款，原始文本可能令人不适。脚本只输出抽样统计或一致性状态，不调用模型。
+
+The first two commands are offline. Optional network checks use GitHub CLI for the original ten and additional sixteen files, and anonymous public HF previews for the remaining 96. A mismatch can mean an unavailable source, changed revision or altered row metadata.
 
 ```sh
+python3 build.py
+python3 -m unittest
 python3 audit.py > local-audit.json
-python3 -c 'import json; assert json.load(open("local-audit.json")) == json.load(open("audit.json"))'
+python3 -c 'import json; a=json.load(open("audit.json")); b=json.load(open("local-audit.json")); assert len(b)==10 and all(all(a[k][f]==v for f,v in row.items()) for k,row in b.items())'
+python3 full.py
+python3 preview.py
 ```
-
-[十个文件的固定版本](audit.json) 中 source 对应本次抽样，目录链接则跟随上游更新。

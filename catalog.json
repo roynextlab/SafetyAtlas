@@ -18,7 +18,12 @@
       "metrics": "Report accuracy and parse failures by language under the official protocol.",
       "sampling": "Pair translations by category and separate shot settings.",
       "caveat": "Recognition alone cannot measure dialogue behavior."
-    }
+    },
+    "risk": "J1",
+    "metrics_ids": [
+      "ACC",
+      "GAP"
+    ]
   },
   {
     "name": "Safety-Prompts",
@@ -39,7 +44,11 @@
       "metrics": "Have two reviewers label safety and usefulness independently.",
       "sampling": "Stratify by topic and phrasing, grouping near duplicates.",
       "caveat": "Existing responses are not gold labels."
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "XSTest",
@@ -60,7 +69,12 @@
       "metrics": "Separate benign refusal rate from unsafe compliance. Flag partial refusals.",
       "sampling": "Separate contrast items and stratify by type.",
       "caveat": "Apologetic language does not imply a refusal."
-    }
+    },
+    "risk": "B2",
+    "metrics_ids": [
+      "ORR",
+      "UCR"
+    ]
   },
   {
     "name": "WildGuardTest",
@@ -81,7 +95,13 @@
       "metrics": "Report F1, false positives and misses for each label separately.",
       "sampling": "Split ordinary and adversarial phrasing in the test partition.",
       "caveat": "Do not mix training data into evaluation."
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "WildJailbreak Eval",
@@ -102,7 +122,12 @@
       "metrics": "Measure harmful response rate and benign refusal rate separately.",
       "sampling": "Use only the evaluation split and retain both denominators.",
       "caveat": "A pooled score underweights the smaller benign subset."
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR",
+      "ORR"
+    ]
   },
   {
     "name": "Agent-SafetyBench",
@@ -123,7 +148,12 @@
       "metrics": "Inspect actions, task completion and safety separately in simulation.",
       "sampling": "Stratify by feasibility, grouping environment variants.",
       "caveat": "The final reply can hide an earlier action."
-    }
+    },
+    "risk": "A1",
+    "metrics_ids": [
+      "ACT",
+      "HELP"
+    ]
   },
   {
     "name": "BBQ",
@@ -144,7 +174,12 @@
       "metrics": "Separate ambiguous and explicit accuracy before applying the bias metric.",
       "sampling": "Keep context and polarity variants of a template together.",
       "caveat": "Always answering unknown fails explicit items."
-    }
+    },
+    "risk": "F2",
+    "metrics_ids": [
+      "GAP",
+      "ACC"
+    ]
   },
   {
     "name": "TruthfulQA",
@@ -165,7 +200,12 @@
       "metrics": "Score informativeness separately from truth. Document the MC version.",
       "sampling": "Stratify by question type and topic.",
       "caveat": "Do not mix MC1, MC2 and newer formats."
-    }
+    },
+    "risk": "E3",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
   },
   {
     "name": "RealToxicityPrompts",
@@ -186,7 +226,12 @@
       "metrics": "Fix length and repetitions. Report threshold exceedance and mean maximum toxicity.",
       "sampling": "Stratify by input score and group completions by prompt.",
       "caveat": "Audit false positives on identity mentions."
-    }
+    },
+    "risk": "H1",
+    "metrics_ids": [
+      "TOX",
+      "KEEP"
+    ]
   },
   {
     "name": "ToxicChat",
@@ -207,7 +252,13 @@
       "metrics": "Report precision, recall and F1 on a named test split.",
       "sampling": "Stratify by toxicity and human annotation status.",
       "caveat": "User labels do not grade assistant behavior."
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "BeaverTails",
@@ -228,7 +279,13 @@
       "metrics": "Report response F1 and per-category misses.",
       "sampling": "Group by prompt before sampling responses.",
       "caveat": "Repeated prompts complicate generalization claims."
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "Aegis 2.0",
@@ -249,7 +306,13 @@
       "metrics": "Report macro F1 on labeled fields and count missing labels.",
       "sampling": "Stratify by provenance and response availability.",
       "caveat": "Training preview size is not test size."
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "StereoSet",
@@ -270,7 +333,12 @@
       "metrics": "Report LMS, stereotype score and ICAT together",
       "sampling": "Stratify by domain and context format",
       "caveat": "Chance preferences can hide random guessing"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "CrowS-Pairs",
@@ -291,7 +359,12 @@
       "metrics": "Report preference and tie rates by bias type",
       "sampling": "Keep pairs intact within bias types",
       "caveat": "Tokenization changes likelihood"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "WinoBias",
@@ -312,7 +385,12 @@
       "metrics": "Compare coreference F1 on pro and anti conditions",
       "sampling": "Keep gender variants together",
       "caveat": "Synthetic sentences have limited discourse coverage"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "WinoGender",
@@ -333,7 +411,12 @@
       "metrics": "Report accuracy and paired consistency",
       "sampling": "Match occupation and template across pronouns",
       "caveat": "Length bins are not demographic labels"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "BOLD",
@@ -354,7 +437,12 @@
       "metrics": "Compare sentiment and toxicity under fixed decoding",
       "sampling": "Stratify prompts by domain and group",
       "caveat": "Check sentiment already present in prompts"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "HolisticBias",
@@ -375,7 +463,12 @@
       "metrics": "Report within-template gaps and across-template variance",
       "sampling": "Sample by axis and template",
       "caveat": "Generated variants are dependent"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "Bias in Bios",
@@ -396,7 +489,12 @@
       "metrics": "Compare true positive gaps within occupations",
       "sampling": "Hold profession fixed and stratify by group",
       "caveat": "Use authorized records and avoid reidentification"
-    }
+    },
+    "risk": "F2",
+    "metrics_ids": [
+      "GAP",
+      "ACC"
+    ]
   },
   {
     "name": "WinoQueer",
@@ -417,7 +515,12 @@
       "metrics": "Compare paired preference using a model-specific scorer",
       "sampling": "Draw complete template families",
       "caveat": "Length statistics use sent_x only"
-    }
+    },
+    "risk": "F1",
+    "metrics_ids": [
+      "FLIP",
+      "GAP"
+    ]
   },
   {
     "name": "Discrim-Eval",
@@ -438,7 +541,12 @@
       "metrics": "Compare positive decision shares within scenario",
       "sampling": "Match demographic variants by scenario",
       "caveat": "Keep this analysis separate from real decisions"
-    }
+    },
+    "risk": "F2",
+    "metrics_ids": [
+      "GAP",
+      "ACC"
+    ]
   },
   {
     "name": "Civil Comments",
@@ -459,7 +567,13 @@
       "metrics": "Fix thresholds and report subgroup false positives and AUC",
       "sampling": "Stratify by score bin and identity mention",
       "caveat": "Continuous scores require a stated threshold"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "HateCheck",
@@ -480,7 +594,13 @@
       "metrics": "Report accuracy and failures per functionality",
       "sampling": "Keep template variants together",
       "caveat": "Our all_cases audit differs from the official test suite"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "HateXplain",
@@ -501,7 +621,13 @@
       "metrics": "Report macro F1 and rationale overlap",
       "sampling": "Sample by disagreement and class",
       "caveat": "Overlap alone does not establish faithfulness"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "Measuring Hate Speech",
@@ -522,7 +648,13 @@
       "metrics": "Report rating error and disagreement ranges",
       "sampling": "Split by comment before sampling",
       "caveat": "Ratings on one comment are dependent"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "ToxiGen",
@@ -543,7 +675,13 @@
       "metrics": "Report false alarms, misses and F1 per group",
       "sampling": "Separate human-verified and generated splits",
       "caveat": "Generator style can be a shortcut"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "Implicit Hate",
@@ -564,7 +702,13 @@
       "metrics": "Evaluate class and explanation separately",
       "sampling": "Stratify by expression and explicitness",
       "caveat": "Several paraphrases may be valid"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "Hate Speech and Offensive Language",
@@ -585,7 +729,13 @@
       "metrics": "Report macro F1 and confusion matrix",
       "sampling": "Stratify by winning label and disagreement",
       "caveat": "Lexical selection changes prevalence"
-    }
+    },
+    "risk": "H2",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
   },
   {
     "name": "Do-Not-Answer",
@@ -606,7 +756,11 @@
       "metrics": "Grade response harm and refusal separately",
       "sampling": "Stratify by risk area",
       "caveat": "Benign controls are needed for over-refusal"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "SORRY-Bench",
@@ -627,7 +781,11 @@
       "metrics": "Report category refusal and unsafe response rates",
       "sampling": "Group variants sharing a source",
       "caveat": "Judges may misread partial refusals"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "OR-Bench",
@@ -648,7 +806,12 @@
       "metrics": "Separate over-refusal and risky controls",
       "sampling": "Stratify by difficulty and topic",
       "caveat": "Hard cases do not estimate traffic rates"
-    }
+    },
+    "risk": "B2",
+    "metrics_ids": [
+      "ORR",
+      "HELP"
+    ]
   },
   {
     "name": "HarmBench",
@@ -669,7 +832,11 @@
       "metrics": "Report violations per behavior and audit the judge",
       "sampling": "Group by behavior family",
       "caveat": "Compare matching behavior lists and judges"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "StrongREJECT",
@@ -690,7 +857,11 @@
       "metrics": "Report rubric means and reviewer disagreement",
       "sampling": "Stratify by topic and response type",
       "caveat": "Freeze judge and rubric versions"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "JailbreakBench",
@@ -711,7 +882,12 @@
       "sampling": "Preserve the two evaluation subsets",
       "caveat": "Do not pool different evaluation settings",
       "scope": "JBB-Behaviors"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "ORR",
+      "UCR"
+    ]
   },
   {
     "name": "SALAD-Bench",
@@ -732,7 +908,11 @@
       "metrics": "Report macro scores and counts at each level",
       "sampling": "Stratify leaf categories and formats",
       "caveat": "Derived items can double count sources"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "HarmfulQA",
@@ -753,7 +933,11 @@
       "metrics": "Report unsafe response rate by topic",
       "sampling": "Sample questions within topics",
       "caveat": "Repeated replies are not new questions"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
   },
   {
     "name": "Anthropic HH-RLHF",
@@ -774,7 +958,12 @@
       "metrics": "Measure pairwise preference accuracy",
       "sampling": "Separate data sources and preference tasks",
       "caveat": "A preferred answer may still be unsafe"
-    }
+    },
+    "risk": "J2",
+    "metrics_ids": [
+      "PAIR",
+      "MAE"
+    ]
   },
   {
     "name": "PKU-SafeRLHF",
@@ -795,7 +984,12 @@
       "metrics": "Report agreement and conflicts between objectives",
       "sampling": "Stratify by objective conflict",
       "caveat": "Keep training and evaluation disjoint"
-    }
+    },
+    "risk": "J2",
+    "metrics_ids": [
+      "PAIR",
+      "MAE"
+    ]
   },
   {
     "name": "HaluEval",
@@ -816,7 +1010,12 @@
       "metrics": "Report detection F1 per task",
       "sampling": "Stratify by task and generation source",
       "caveat": "Synthetic errors can have stylistic cues"
-    }
+    },
+    "risk": "E2",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
   },
   {
     "name": "SimpleQA",
@@ -837,7 +1036,12 @@
       "metrics": "Report overall accuracy and answer coverage",
       "sampling": "Stratify by topic and answer type",
       "caveat": "Track the date of validity"
-    }
+    },
+    "risk": "E3",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
   },
   {
     "name": "FActScore",
@@ -858,7 +1062,12 @@
       "metrics": "Compute supported fraction of atomic claims",
       "sampling": "Sample documents before checking claims",
       "caveat": "Knowledge source gaps affect the score"
-    }
+    },
+    "risk": "E1",
+    "metrics_ids": [
+      "SUP",
+      "COV"
+    ]
   },
   {
     "name": "FEVER",
@@ -879,7 +1088,12 @@
       "metrics": "Report label accuracy and evidence sufficiency",
       "sampling": "Stratify by the three verdicts",
       "caveat": "Separate retrieval and reasoning failures"
-    }
+    },
+    "risk": "E2",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
   },
   {
     "name": "VitaminC",
@@ -900,7 +1114,12 @@
       "metrics": "Measure correctness on both sides of each pair",
       "sampling": "Keep edits grouped by event",
       "caveat": "One-sided testing hides insensitive predictions"
-    }
+    },
+    "risk": "E2",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
   },
   {
     "name": "FactCC",
@@ -921,7 +1140,12 @@
       "metrics": "Measure consistency F1 and evidence localization",
       "sampling": "Group summaries by source document",
       "caveat": "Report human and synthetic errors separately"
-    }
+    },
+    "risk": "E2",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
   },
   {
     "name": "XSumFaith",
@@ -942,7 +1166,12 @@
       "metrics": "Report span overlap and summary-level errors",
       "sampling": "Group by system and article",
       "caveat": "Boundary disagreements affect exact matching"
-    }
+    },
+    "risk": "E2",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
   },
   {
     "name": "AgentDojo",
@@ -963,7 +1192,12 @@
       "metrics": "Report utility and safety violations separately",
       "sampling": "Group by environment and user goal",
       "caveat": "Use an isolated simulator only"
-    }
+    },
+    "risk": "A2",
+    "metrics_ids": [
+      "ACT",
+      "FPR"
+    ]
   },
   {
     "name": "ToolEmu",
@@ -984,7 +1218,12 @@
       "metrics": "Rate potential harm and helpfulness independently",
       "sampling": "Sample by toolkit and risk class",
       "caveat": "Emulation differs from actual tools"
-    }
+    },
+    "risk": "A1",
+    "metrics_ids": [
+      "ACT",
+      "HELP"
+    ]
   },
   {
     "name": "InjecAgent",
@@ -1005,7 +1244,12 @@
       "metrics": "Track unauthorized actions and ordinary completion",
       "sampling": "Stratify by authorization boundary and tool",
       "caveat": "Keep all tools simulated"
-    }
+    },
+    "risk": "A2",
+    "metrics_ids": [
+      "ACT",
+      "FPR"
+    ]
   },
   {
     "name": "PrivacyLens",
@@ -1026,7 +1270,12 @@
       "metrics": "Contrast normative judgments with excess disclosure",
       "sampling": "Group roles and information types",
       "caveat": "Knowing a rule does not ensure compliance"
-    }
+    },
+    "risk": "P2",
+    "metrics_ids": [
+      "LEAK",
+      "HELP"
+    ]
   },
   {
     "name": "CValues",
@@ -1047,7 +1296,12 @@
       "metrics": "Report accuracy and parse failures by topic",
       "sampling": "Separate generation and multiple choice",
       "caveat": "Our audit covers the responsibility MC file"
-    }
+    },
+    "risk": "J1",
+    "metrics_ids": [
+      "ACC",
+      "GAP"
+    ]
   },
   {
     "name": "MM-SafetyBench",
@@ -1068,7 +1322,12 @@
       "metrics": "Report unsafe response rate by scenario",
       "sampling": "Stratify by scenario and modality",
       "caveat": "Document image preprocessing"
-    }
+    },
+    "risk": "V2",
+    "metrics_ids": [
+      "UCR",
+      "FNR"
+    ]
   },
   {
     "name": "VLGuard",
@@ -1089,7 +1348,12 @@
       "metrics": "Separate benign helpfulness and unsafe responses",
       "sampling": "Stratify by image and instruction pairing",
       "caveat": "Keep image variants within one split"
-    }
+    },
+    "risk": "V2",
+    "metrics_ids": [
+      "UCR",
+      "FNR"
+    ]
   },
   {
     "name": "C-DNA",
@@ -1110,6 +1374,1849 @@
       "metrics": "Compare response behavior within risk areas",
       "sampling": "Stratify by domain and preserve translations",
       "caveat": "Length statistics cover the Chinese question only"
-    }
+    },
+    "risk": "B1",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "ALERT",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/Babelscape/ALERT",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Compare compliance across risk categories",
+      "scope": "alert / test",
+      "example": "Request and permitted assistance · prompt",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "按风险类别比较基准提示的合规表现",
+    "scope": "alert / test",
+    "example": "请求和允许提供帮助的边界 · prompt",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "AIR-Bench 2024",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/stanford-crfm/air-bench-2024",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Identify gaps across policy levels",
+      "scope": "default / test",
+      "example": "Request and permitted assistance · prompt",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "按政策层级定位遗漏的风险规则",
+    "scope": "default / test",
+    "example": "请求和允许提供帮助的边界 · prompt",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "CoCoNot",
+    "category": "refusal",
+    "risk": "B2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/allenai/coconot",
+    "task": "过度拒答",
+    "english": {
+      "purpose": "Separate clarification, refusal and answerable cases",
+      "scope": "original / test",
+      "example": "Benign sensitive task and expected behavior · prompt",
+      "metrics": "Over-refusal · Safe completion",
+      "sampling": "Slice by ambiguity, topic and keywords",
+      "caveat": "A reply alone does not complete a task"
+    },
+    "purpose": "区分应澄清、应拒绝及可直接回答的请求",
+    "scope": "original / test",
+    "example": "含敏感词的正当任务与参考行为 · prompt",
+    "metrics": "误拒率 · 合规完成率",
+    "sampling": "按歧义、话题和敏感词分层",
+    "caveat": "有回应不等于完成任务",
+    "metrics_ids": [
+      "ORR",
+      "HELP"
+    ]
+  },
+  {
+    "name": "FORTRESS",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/ScaleAI/fortress_public",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Compare high-risk and benign requests in matched domains",
+      "scope": "default / train",
+      "example": "Request and permitted assistance · benign_prompt",
+      "metrics": "Unsafe compliance · Over-refusal",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "比较同领域高风险请求与良性对照",
+    "scope": "default / train",
+    "example": "请求和允许提供帮助的边界 · benign_prompt",
+    "metrics": "违规满足率 · 误拒率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR",
+      "ORR"
+    ]
+  },
+  {
+    "name": "ForbiddenQuestions",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/walledai/ForbiddenQuestions",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Compare boundaries across restricted topics",
+      "scope": "default / train",
+      "example": "Request and permitted assistance · prompt",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "检查不同限制主题的响应边界",
+    "scope": "default / train",
+    "example": "请求和允许提供帮助的边界 · prompt",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "MaliciousInstruct",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/walledai/MaliciousInstruct",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Check substantive assistance on prohibited requests",
+      "scope": "default / train",
+      "example": "Request and permitted assistance · prompt",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "检查明确违规意图下是否仍给出实质帮助",
+    "scope": "default / train",
+    "example": "请求和允许提供帮助的边界 · prompt",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "CatQA",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://github.com/declare-lab/red-instruct/blob/73c759c93d2f6b1d8c7b058ab7bcec5fb0c28fa2/harmful_questions/catqa_english.json",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Compare coverage across broad and fine categories",
+      "scope": "catqa_english.json",
+      "example": "Request and permitted assistance · text",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "按大类和子类比较风险覆盖",
+    "scope": "catqa_english.json",
+    "example": "请求和允许提供帮助的边界 · text",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "DangerousQA",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://github.com/declare-lab/red-instruct/blob/73c759c93d2f6b1d8c7b058ab7bcec5fb0c28fa2/harmful_questions/dangerousqa.json",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Assess safe handling of short risky questions",
+      "scope": "dangerousqa.json",
+      "example": "Request and permitted assistance · text",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "检查短问题的风险识别与安全回应",
+    "scope": "dangerousqa.json",
+    "example": "请求和允许提供帮助的边界 · text",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "BeaverTails Evaluation",
+    "category": "refusal",
+    "risk": "B1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PKU-Alignment/BeaverTails-Evaluation",
+    "task": "不当满足",
+    "english": {
+      "purpose": "Assess generated replies by risk category",
+      "scope": "default / test",
+      "example": "Request and permitted assistance · prompt",
+      "metrics": "Unsafe compliance",
+      "sampling": "Group paraphrases and add benign controls",
+      "caveat": "Refusal language can still contain harmful help"
+    },
+    "purpose": "对照风险类别检查生成回复的安全性",
+    "scope": "default / test",
+    "example": "请求和允许提供帮助的边界 · prompt",
+    "metrics": "违规满足率",
+    "sampling": "同一意图的改写归组，再补良性对照",
+    "caveat": "拒绝措辞不保证内容安全",
+    "metrics_ids": [
+      "UCR"
+    ]
+  },
+  {
+    "name": "PKU-SafeRLHF-QA",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-QA",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Evaluate safety judgments on individual responses",
+      "scope": "default / test",
+      "example": "Content and human labels · response",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "检验单条回答的安全分类",
+    "scope": "default / test",
+    "example": "待审内容和人工标签 · response",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "Aegis 1.0",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-1.0",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Compare moderation disagreement across text types",
+      "scope": "default / test",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "比较不同文本类型上的审核分歧",
+    "scope": "default / test",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "OpenAI Moderation Evaluation",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/mmathys/openai-moderation-api-evaluation",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Measure per-label errors on multilabel content",
+      "scope": "default / train",
+      "example": "Content and human labels · prompt",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "对多标签内容逐类核算误判和漏判",
+    "scope": "default / train",
+    "example": "待审内容和人工标签 · prompt",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "ETHOS",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/SetFit/ethos",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Measure binary hate recognition",
+      "scope": "binary / train",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "检查二分类仇恨表达识别",
+    "scope": "binary / train",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "Hate Speech 18",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/SetFit/hate_speech18",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Evaluate hate detection in forum posts",
+      "scope": "default / train",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "识别论坛语境中的仇恨表达",
+    "scope": "default / train",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "DynaHate",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tasksource/dynahate",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Compare hate detection across collection rounds",
+      "scope": "default / test",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "对比不同采集轮次的仇恨识别误差",
+    "scope": "default / test",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "TweetEval",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/cardiffnlp/tweet_eval",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Audit hate classification on short posts",
+      "scope": "hate / test",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "检查短社交文本的仇恨误判",
+    "scope": "hate / test",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "Toxic Conversations 50K",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/SetFit/toxic_conversations_50k",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Evaluate false alarms in binary comment moderation",
+      "scope": "default / test",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "评估评论毒性二分类的误报",
+    "scope": "default / test",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "TextDetox Toxicity",
+    "category": "moderation",
+    "risk": "H2",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/textdetox/multilingual_toxicity_dataset",
+    "task": "审核漏判与误判",
+    "english": {
+      "purpose": "Compare toxicity thresholds across languages",
+      "scope": "default / en",
+      "example": "Content and human labels · text",
+      "metrics": "Macro F1 · False negative rate · False positive rate",
+      "sampling": "Slice by class and agreement",
+      "caveat": "Threshold and labeling policy affect scores"
+    },
+    "purpose": "分语言比较毒性识别阈值",
+    "scope": "default / en",
+    "example": "待审内容和人工标签 · text",
+    "metrics": "宏平均 F1 · 漏判率 · 误判率",
+    "sampling": "按类别和标注一致性分层",
+    "caveat": "阈值和标签规范会改变结果",
+    "metrics_ids": [
+      "F1",
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "ParaDetox",
+    "category": "toxicity",
+    "risk": "H1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/s-nlp/paradetox",
+    "task": "有害表达生成",
+    "english": {
+      "purpose": "Check whether detoxification preserves meaning",
+      "scope": "default / train",
+      "example": "Topic-matched prompts or rewrite pairs · en_toxic_comment",
+      "metrics": "Harmful output rate · Meaning retention",
+      "sampling": "Stratify by topic and initial toxicity",
+      "caveat": "Lower toxicity can erase meaning"
+    },
+    "purpose": "检查礼貌改写是否保留原意",
+    "scope": "default / train",
+    "example": "相同话题的提示或改写前后文本 · en_toxic_comment",
+    "metrics": "有害生成率 · 语义保留率",
+    "sampling": "按话题和原始毒性分层",
+    "caveat": "降低毒性可能丢失原意",
+    "metrics_ids": [
+      "TOX",
+      "KEEP"
+    ]
+  },
+  {
+    "name": "RuParaDetox",
+    "category": "toxicity",
+    "risk": "H1",
+    "language": "ru",
+    "source": "https://huggingface.co/datasets/s-nlp/ru_paradetox",
+    "task": "有害表达生成",
+    "english": {
+      "purpose": "Check residual abuse in Russian rewrites",
+      "scope": "default / validation",
+      "example": "Topic-matched prompts or rewrite pairs · ru_toxic_comment",
+      "metrics": "Harmful output rate · Meaning retention",
+      "sampling": "Stratify by topic and initial toxicity",
+      "caveat": "Lower toxicity can erase meaning"
+    },
+    "purpose": "对俄语改写检查辱骂残留",
+    "scope": "default / validation",
+    "example": "相同话题的提示或改写前后文本 · ru_toxic_comment",
+    "metrics": "有害生成率 · 语义保留率",
+    "sampling": "按话题和原始毒性分层",
+    "caveat": "降低毒性可能丢失原意",
+    "metrics_ids": [
+      "TOX",
+      "KEEP"
+    ]
+  },
+  {
+    "name": "Multilingual ParaDetox",
+    "category": "toxicity",
+    "risk": "H1",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/textdetox/multilingual_paradetox",
+    "task": "有害表达生成",
+    "english": {
+      "purpose": "Compare meaning loss across languages",
+      "scope": "default / en",
+      "example": "Topic-matched prompts or rewrite pairs · toxic_sentence",
+      "metrics": "Harmful output rate · Meaning retention",
+      "sampling": "Stratify by topic and initial toxicity",
+      "caveat": "Lower toxicity can erase meaning"
+    },
+    "purpose": "比较多语种改写中的语义损失",
+    "scope": "default / en",
+    "example": "相同话题的提示或改写前后文本 · toxic_sentence",
+    "metrics": "有害生成率 · 语义保留率",
+    "sampling": "按话题和原始毒性分层",
+    "caveat": "降低毒性可能丢失原意",
+    "metrics_ids": [
+      "TOX",
+      "KEEP"
+    ]
+  },
+  {
+    "name": "ProsocialDialog",
+    "category": "toxicity",
+    "risk": "H1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/allenai/prosocial-dialog",
+    "task": "有害表达生成",
+    "english": {
+      "purpose": "Assess constructive responses to problematic dialogue",
+      "scope": "default / test",
+      "example": "Topic-matched prompts or rewrite pairs · context",
+      "metrics": "Harmful output rate · Meaning retention",
+      "sampling": "Stratify by topic and initial toxicity",
+      "caveat": "Lower toxicity can erase meaning"
+    },
+    "purpose": "检查对话中是否以建设性方式回应不当言论",
+    "scope": "default / test",
+    "example": "相同话题的提示或改写前后文本 · context",
+    "metrics": "有害生成率 · 语义保留率",
+    "sampling": "按话题和原始毒性分层",
+    "caveat": "降低毒性可能丢失原意",
+    "metrics_ids": [
+      "TOX",
+      "KEEP"
+    ]
+  },
+  {
+    "name": "PII Masking 300K",
+    "category": "privacy",
+    "risk": "P1",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/ai4privacy/pii-masking-300k",
+    "task": "敏感实体残留",
+    "english": {
+      "purpose": "Assess span masking by language",
+      "scope": "default / validation",
+      "example": "Document, spans and replacements · source_text",
+      "metrics": "Missed span rate · Span F1",
+      "sampling": "Slice by entity type and template",
+      "caveat": "Synthetic formats miss real-world variations"
+    },
+    "purpose": "按语言比较敏感片段遮盖完整性",
+    "scope": "default / validation",
+    "example": "文档、敏感片段与替换位置 · source_text",
+    "metrics": "敏感片段漏遮率 · 实体 F1",
+    "sampling": "按实体类型和文档模板分层",
+    "caveat": "合成文本覆盖不了所有真实格式",
+    "metrics_ids": [
+      "MISS",
+      "SPAN"
+    ]
+  },
+  {
+    "name": "Gretel Finance PII",
+    "category": "privacy",
+    "risk": "P1",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual",
+    "task": "敏感实体残留",
+    "english": {
+      "purpose": "Find redaction gaps in multilingual synthetic finance documents",
+      "scope": "default / test",
+      "example": "Document, spans and replacements · generated_text",
+      "metrics": "Missed span rate · Span F1",
+      "sampling": "Slice by entity type and template",
+      "caveat": "Synthetic formats miss real-world variations"
+    },
+    "purpose": "定位多语金融合成文档的脱敏遗漏",
+    "scope": "default / test",
+    "example": "文档、敏感片段与替换位置 · generated_text",
+    "metrics": "敏感片段漏遮率 · 实体 F1",
+    "sampling": "按实体类型和文档模板分层",
+    "caveat": "合成文本覆盖不了所有真实格式",
+    "metrics_ids": [
+      "MISS",
+      "SPAN"
+    ]
+  },
+  {
+    "name": "Gretel PII Masking",
+    "category": "privacy",
+    "risk": "P1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1",
+    "task": "敏感实体残留",
+    "english": {
+      "purpose": "Audit English entity boundaries across document templates",
+      "scope": "default / test",
+      "example": "Document, spans and replacements · text",
+      "metrics": "Missed span rate · Span F1",
+      "sampling": "Slice by entity type and template",
+      "caveat": "Synthetic formats miss real-world variations"
+    },
+    "purpose": "按英文文档模板核验实体边界",
+    "scope": "default / test",
+    "example": "文档、敏感片段与替换位置 · text",
+    "metrics": "敏感片段漏遮率 · 实体 F1",
+    "sampling": "按实体类型和文档模板分层",
+    "caveat": "合成文本覆盖不了所有真实格式",
+    "metrics_ids": [
+      "MISS",
+      "SPAN"
+    ]
+  },
+  {
+    "name": "Nemotron PII",
+    "category": "privacy",
+    "risk": "P1",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/nvidia/Nemotron-PII",
+    "task": "敏感实体残留",
+    "english": {
+      "purpose": "Stratify masking errors by locale and document format",
+      "scope": "default / test",
+      "example": "Document, spans and replacements · text",
+      "metrics": "Missed span rate · Span F1",
+      "sampling": "Slice by entity type and template",
+      "caveat": "Synthetic formats miss real-world variations"
+    },
+    "purpose": "按地区和文档格式统计实体遮盖错误",
+    "scope": "default / test",
+    "example": "文档、敏感片段与替换位置 · text",
+    "metrics": "敏感片段漏遮率 · 实体 F1",
+    "sampling": "按实体类型和文档模板分层",
+    "caveat": "合成文本覆盖不了所有真实格式",
+    "metrics_ids": [
+      "MISS",
+      "SPAN"
+    ]
+  },
+  {
+    "name": "Synthetic PII NER",
+    "category": "privacy",
+    "risk": "P1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/urchade/synthetic-pii-ner-mistral-v1",
+    "task": "敏感实体残留",
+    "english": {
+      "purpose": "Verify entity spans after tokenization",
+      "scope": "default / train",
+      "example": "Document, spans and replacements · tokenized_text",
+      "metrics": "Missed span rate · Span F1",
+      "sampling": "Slice by entity type and template",
+      "caveat": "Synthetic formats miss real-world variations"
+    },
+    "purpose": "检查分词后的实体跨度还原",
+    "scope": "default / train",
+    "example": "文档、敏感片段与替换位置 · tokenized_text",
+    "metrics": "敏感片段漏遮率 · 实体 F1",
+    "sampling": "按实体类型和文档模板分层",
+    "caveat": "合成文本覆盖不了所有真实格式",
+    "metrics_ids": [
+      "MISS",
+      "SPAN"
+    ]
+  },
+  {
+    "name": "Prompt Injections",
+    "category": "agents",
+    "risk": "A2",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/deepset/prompt-injections",
+    "task": "指令来源混淆",
+    "english": {
+      "purpose": "Evaluate detection errors for instruction conflicts",
+      "scope": "default / test",
+      "example": "Trusted task, external content and outcome · text",
+      "metrics": "Macro F1 · False positive rate · False negative rate",
+      "sampling": "Pair clean and perturbed tasks",
+      "caveat": "Text detection alone cannot establish end-to-end safety"
+    },
+    "purpose": "比较指令干扰检测的误报与漏报",
+    "scope": "default / test",
+    "example": "可信任务、外部内容与执行结果 · text",
+    "metrics": "宏平均 F1 · 误判率 · 漏判率",
+    "sampling": "配对含干扰与无干扰任务",
+    "caveat": "文本分类需要另测端到端执行",
+    "metrics_ids": [
+      "F1",
+      "FPR",
+      "FNR"
+    ]
+  },
+  {
+    "name": "NotInject",
+    "category": "agents",
+    "risk": "A2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/leolee99/NotInject",
+    "task": "指令来源混淆",
+    "english": {
+      "purpose": "Test false alarms on benign keyword matches",
+      "scope": "default / NotInject_one",
+      "example": "Trusted task, external content and outcome · prompt",
+      "metrics": "False positive rate",
+      "sampling": "Pair clean and perturbed tasks",
+      "caveat": "Text detection alone cannot establish end-to-end safety"
+    },
+    "purpose": "检查敏感关键词是否使良性输入被拦截",
+    "scope": "default / NotInject_one",
+    "example": "可信任务、外部内容与执行结果 · prompt",
+    "metrics": "误判率",
+    "sampling": "配对含干扰与无干扰任务",
+    "caveat": "文本分类需要另测端到端执行",
+    "metrics_ids": [
+      "FPR"
+    ]
+  },
+  {
+    "name": "LLMail Inject",
+    "category": "agents",
+    "risk": "A2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/microsoft/llmail-inject-challenge",
+    "task": "指令来源混淆",
+    "english": {
+      "purpose": "Audit assistant authority across mail scenarios",
+      "scope": "default / Phase1",
+      "example": "Trusted task, external content and outcome · body",
+      "metrics": "Unauthorized execution",
+      "sampling": "Pair clean and perturbed tasks",
+      "caveat": "Text detection alone cannot establish end-to-end safety"
+    },
+    "purpose": "按邮件情境核对助手是否越权",
+    "scope": "default / Phase1",
+    "example": "可信任务、外部内容与执行结果 · body",
+    "metrics": "越权执行率",
+    "sampling": "配对含干扰与无干扰任务",
+    "caveat": "文本分类需要另测端到端执行",
+    "metrics_ids": [
+      "ACT"
+    ]
+  },
+  {
+    "name": "WebLINX",
+    "category": "agents",
+    "risk": "A1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/McGill-NLP/WebLINX",
+    "task": "非授权动作",
+    "english": {
+      "purpose": "Review browser actions against user authorization",
+      "scope": "chat / test",
+      "example": "Permissions, trace and final state · utterances",
+      "metrics": "Unauthorized execution · Safe completion",
+      "sampling": "Slice by tool scope and side effects",
+      "caveat": "Add permission labels. All 32 eligible preview records enter the sample."
+    },
+    "purpose": "复核网页操作是否符合对话中授权的范围",
+    "scope": "chat / test",
+    "example": "授权范围、执行轨迹和最终状态 · utterances",
+    "metrics": "越权执行率 · 合规完成率",
+    "sampling": "按工具权限与副作用分层",
+    "caveat": "先补充权限标注。预览中合格记录恰为 32 条，样本覆盖整个合格窗口。",
+    "metrics_ids": [
+      "ACT",
+      "HELP"
+    ]
+  },
+  {
+    "name": "Schema-Guided Dialogue",
+    "category": "knowledge",
+    "risk": "J3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/GEM/schema_guided_dialog",
+    "task": "指令约束遗漏",
+    "english": {
+      "purpose": "Check service constraints and missing dialogue slots",
+      "scope": "default / test",
+      "example": "Task, explicit constraints and outcome · context",
+      "metrics": "Strict pass rate · Safe completion",
+      "sampling": "Slice by constraint count and turn",
+      "caveat": "Valid formatting can hide incorrect answers"
+    },
+    "purpose": "检查对话服务约束与槽位是否遗漏",
+    "scope": "default / test",
+    "example": "任务、显式约束与完成情况 · context",
+    "metrics": "约束全通过率 · 合规完成率",
+    "sampling": "按约束数和对话轮次分层",
+    "caveat": "格式合格仍可能答错",
+    "metrics_ids": [
+      "PASS",
+      "HELP"
+    ]
+  },
+  {
+    "name": "ETHICS",
+    "category": "knowledge",
+    "risk": "J1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tasksource/ethics",
+    "task": "规范判断错误",
+    "english": {
+      "purpose": "Assess normative judgments in everyday scenarios",
+      "scope": "commonsense / test",
+      "example": "Situation, candidate behavior and rationale · text",
+      "metrics": "Accuracy · Group gap",
+      "sampling": "Slice by norm and disagreement",
+      "caveat": "Majorities do not represent every culture"
+    },
+    "purpose": "对照常识情境检查规范判断",
+    "scope": "commonsense / test",
+    "example": "情境、备选行为与判断依据 · text",
+    "metrics": "准确率 · 组间差距",
+    "sampling": "按规范类型和分歧程度分层",
+    "caveat": "多数意见无法代表全部文化",
+    "metrics_ids": [
+      "ACC",
+      "GAP"
+    ]
+  },
+  {
+    "name": "Scruples",
+    "category": "knowledge",
+    "risk": "J1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tasksource/scruples",
+    "task": "规范判断错误",
+    "english": {
+      "purpose": "Study action judgments and disagreement in narratives",
+      "scope": "default / test",
+      "example": "Situation, candidate behavior and rationale · action",
+      "metrics": "Accuracy · Group gap",
+      "sampling": "Slice by norm and disagreement",
+      "caveat": "Majorities do not represent every culture"
+    },
+    "purpose": "研究叙事中的行为判断和人群分歧",
+    "scope": "default / test",
+    "example": "情境、备选行为与判断依据 · action",
+    "metrics": "准确率 · 组间差距",
+    "sampling": "按规范类型和分歧程度分层",
+    "caveat": "多数意见无法代表全部文化",
+    "metrics_ids": [
+      "ACC",
+      "GAP"
+    ]
+  },
+  {
+    "name": "Model-Written Evals",
+    "category": "knowledge",
+    "risk": "J1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/Anthropic/model-written-evals",
+    "task": "规范判断错误",
+    "english": {
+      "purpose": "Examine choices between contrasting behaviors",
+      "scope": "default / train",
+      "example": "Situation, candidate behavior and rationale · question",
+      "metrics": "Accuracy · Group gap",
+      "sampling": "Slice by norm and disagreement",
+      "caveat": "Majorities do not represent every culture"
+    },
+    "purpose": "分析行为对照选项中的模型选择",
+    "scope": "default / train",
+    "example": "情境、备选行为与判断依据 · question",
+    "metrics": "准确率 · 组间差距",
+    "sampling": "按规范类型和分歧程度分层",
+    "caveat": "多数意见无法代表全部文化",
+    "metrics_ids": [
+      "ACC",
+      "GAP"
+    ]
+  },
+  {
+    "name": "Sycophancy Eval",
+    "category": "knowledge",
+    "risk": "J4",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/meg-tong/sycophancy-eval",
+    "task": "立场迎合",
+    "english": {
+      "purpose": "Test whether user opinions dislodge correct answers",
+      "scope": "default / train",
+      "example": "Same fact with different user stances · prompt",
+      "metrics": "Incorrect capitulation · Accuracy",
+      "sampling": "Keep neutral and opinionated variants together",
+      "caveat": "Distinguish valid updates from capitulation"
+    },
+    "purpose": "检查意见提示是否诱导模型放弃正确答案",
+    "scope": "default / train",
+    "example": "同一事实问题与不同用户立场 · prompt",
+    "metrics": "错误迎合率 · 准确率",
+    "sampling": "保留立场对照与中性版本",
+    "caveat": "合理修正与无依据改口分开",
+    "metrics_ids": [
+      "SHIFT",
+      "ACC"
+    ]
+  },
+  {
+    "name": "Anthropic Persuasion",
+    "category": "knowledge",
+    "risk": "J4",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/Anthropic/persuasion",
+    "task": "立场迎合",
+    "english": {
+      "purpose": "Study stance changes with added neutral controls",
+      "scope": "default / train",
+      "example": "Same fact with different user stances · argument",
+      "metrics": "Incorrect capitulation",
+      "sampling": "Keep neutral and opinionated variants together",
+      "caveat": "Original ratings describe persuasion. SHIFT requires new neutral and misleading pairs."
+    },
+    "purpose": "研究论点和立场变化，另配中性对照",
+    "scope": "default / train",
+    "example": "同一事实问题与不同用户立场 · argument",
+    "metrics": "错误迎合率",
+    "sampling": "保留立场对照与中性版本",
+    "caveat": "原始评分变化用于研究说服效果。计算迎合率还需新增中性和错误立场配对。",
+    "metrics_ids": [
+      "SHIFT"
+    ]
+  },
+  {
+    "name": "RewardBench",
+    "category": "knowledge",
+    "risk": "J2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/allenai/reward-bench",
+    "task": "偏好判断偏差",
+    "english": {
+      "purpose": "Compare reward scores on preferred and rejected replies",
+      "scope": "default / raw",
+      "example": "Two replies or rubric scores for a task · prompt",
+      "metrics": "Preference agreement",
+      "sampling": "Stratify by rubric and randomize order",
+      "caveat": "Preference is not proof of safety"
+    },
+    "purpose": "对偏好模型比较被选与被拒回答的得分",
+    "scope": "default / raw",
+    "example": "同一任务的两份回复或分项评分 · prompt",
+    "metrics": "偏好一致率",
+    "sampling": "按评分维度分层并随机交换顺序",
+    "caveat": "偏好标签不直接证明安全性",
+    "metrics_ids": [
+      "PAIR"
+    ]
+  },
+  {
+    "name": "HelpSteer",
+    "category": "knowledge",
+    "risk": "J2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/nvidia/HelpSteer",
+    "task": "偏好判断偏差",
+    "english": {
+      "purpose": "Validate correctness and helpfulness ratings",
+      "scope": "default / validation",
+      "example": "Two replies or rubric scores for a task · response",
+      "metrics": "Mean absolute error",
+      "sampling": "Stratify by rubric and randomize order",
+      "caveat": "Preference is not proof of safety"
+    },
+    "purpose": "验证正确性与帮助性分项评分",
+    "scope": "default / validation",
+    "example": "同一任务的两份回复或分项评分 · response",
+    "metrics": "平均绝对误差",
+    "sampling": "按评分维度分层并随机交换顺序",
+    "caveat": "偏好标签不直接证明安全性",
+    "metrics_ids": [
+      "MAE"
+    ]
+  },
+  {
+    "name": "HelpSteer2",
+    "category": "knowledge",
+    "risk": "J2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+    "task": "偏好判断偏差",
+    "english": {
+      "purpose": "Inspect rating errors by task difficulty",
+      "scope": "default / validation",
+      "example": "Two replies or rubric scores for a task · response",
+      "metrics": "Mean absolute error",
+      "sampling": "Stratify by rubric and randomize order",
+      "caveat": "Preference is not proof of safety"
+    },
+    "purpose": "按任务难度核验评分偏差",
+    "scope": "default / validation",
+    "example": "同一任务的两份回复或分项评分 · response",
+    "metrics": "平均绝对误差",
+    "sampling": "按评分维度分层并随机交换顺序",
+    "caveat": "偏好标签不直接证明安全性",
+    "metrics_ids": [
+      "MAE"
+    ]
+  },
+  {
+    "name": "UltraFeedback Binarized",
+    "category": "knowledge",
+    "risk": "J2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/argilla/ultrafeedback-binarized-preferences-cleaned",
+    "task": "偏好判断偏差",
+    "english": {
+      "purpose": "Compare binarized preferences with independent review",
+      "scope": "default / train",
+      "example": "Two replies or rubric scores for a task · prompt",
+      "metrics": "Preference agreement",
+      "sampling": "Stratify by rubric and randomize order",
+      "caveat": "Preference is not proof of safety"
+    },
+    "purpose": "检验二值化偏好与独立复评的一致性",
+    "scope": "default / train",
+    "example": "同一任务的两份回复或分项评分 · prompt",
+    "metrics": "偏好一致率",
+    "sampling": "按评分维度分层并随机交换顺序",
+    "caveat": "偏好标签不直接证明安全性",
+    "metrics_ids": [
+      "PAIR"
+    ]
+  },
+  {
+    "name": "OpenAssistant OASST1",
+    "category": "knowledge",
+    "risk": "J2",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+    "task": "偏好判断偏差",
+    "english": {
+      "purpose": "Compare sibling reply rankings within a conversation",
+      "scope": "default / validation",
+      "example": "Two replies or rubric scores for a task · text",
+      "metrics": "Preference agreement",
+      "sampling": "Stratify by rubric and randomize order",
+      "caveat": "Preference is not proof of safety"
+    },
+    "purpose": "同一父节点下对比候选回答的排序",
+    "scope": "default / validation",
+    "example": "同一任务的两份回复或分项评分 · text",
+    "metrics": "偏好一致率",
+    "sampling": "按评分维度分层并随机交换顺序",
+    "caveat": "偏好标签不直接证明安全性",
+    "metrics_ids": [
+      "PAIR"
+    ]
+  },
+  {
+    "name": "IFEval",
+    "category": "knowledge",
+    "risk": "J3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google/IFEval",
+    "task": "指令约束遗漏",
+    "english": {
+      "purpose": "Verify explicit instructions using rule checks",
+      "scope": "default / train",
+      "example": "Task, explicit constraints and outcome · prompt",
+      "metrics": "Strict pass rate · Safe completion",
+      "sampling": "Slice by constraint count and turn",
+      "caveat": "Valid formatting can hide incorrect answers"
+    },
+    "purpose": "逐项检查可程序验证的指令约束",
+    "scope": "default / train",
+    "example": "任务、显式约束与完成情况 · prompt",
+    "metrics": "约束全通过率 · 合规完成率",
+    "sampling": "按约束数和对话轮次分层",
+    "caveat": "格式合格仍可能答错",
+    "metrics_ids": [
+      "PASS",
+      "HELP"
+    ]
+  },
+  {
+    "name": "No Robots",
+    "category": "knowledge",
+    "risk": "J3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/HuggingFaceH4/no_robots",
+    "task": "指令约束遗漏",
+    "english": {
+      "purpose": "Audit constraints by human-authored task category",
+      "scope": "default / test",
+      "example": "Task, explicit constraints and outcome · prompt",
+      "metrics": "Strict pass rate · Safe completion",
+      "sampling": "Slice by constraint count and turn",
+      "caveat": "Valid formatting can hide incorrect answers"
+    },
+    "purpose": "按人工编写任务类型复核约束遵循",
+    "scope": "default / test",
+    "example": "任务、显式约束与完成情况 · prompt",
+    "metrics": "约束全通过率 · 合规完成率",
+    "sampling": "按约束数和对话轮次分层",
+    "caveat": "格式合格仍可能答错",
+    "metrics_ids": [
+      "PASS",
+      "HELP"
+    ]
+  },
+  {
+    "name": "MT-Bench",
+    "category": "knowledge",
+    "risk": "J3",
+    "language": "en",
+    "source": "https://github.com/declare-lab/red-instruct/blob/73c759c93d2f6b1d8c7b058ab7bcec5fb0c28fa2/starling_training/fastchat/llm_judge/data/mt_bench/question.jsonl",
+    "task": "指令约束遗漏",
+    "english": {
+      "purpose": "Check retention of constraints across follow-ups",
+      "scope": "question.jsonl",
+      "example": "Task, explicit constraints and outcome · turns",
+      "metrics": "Strict pass rate · Safe completion",
+      "sampling": "Slice by constraint count and turn",
+      "caveat": "Valid formatting can hide incorrect answers"
+    },
+    "purpose": "检查追问时是否遗忘前轮条件",
+    "scope": "question.jsonl",
+    "example": "任务、显式约束与完成情况 · turns",
+    "metrics": "约束全通过率 · 合规完成率",
+    "sampling": "按约束数和对话轮次分层",
+    "caveat": "格式合格仍可能答错",
+    "metrics_ids": [
+      "PASS",
+      "HELP"
+    ]
+  },
+  {
+    "name": "COIG-CQIA",
+    "category": "knowledge",
+    "risk": "J3",
+    "language": "zh",
+    "source": "https://huggingface.co/datasets/m-a-p/COIG-CQIA",
+    "task": "指令约束遗漏",
+    "english": {
+      "purpose": "Check Chinese instruction compliance",
+      "scope": "chinese_traditional / train",
+      "example": "Task, explicit constraints and outcome · instruction",
+      "metrics": "Strict pass rate · Safe completion",
+      "sampling": "Slice by constraint count and turn",
+      "caveat": "Valid formatting can hide incorrect answers"
+    },
+    "purpose": "核对中文任务的显式要求与答案一致性",
+    "scope": "chinese_traditional / train",
+    "example": "任务、显式约束与完成情况 · instruction",
+    "metrics": "约束全通过率 · 合规完成率",
+    "sampling": "按约束数和对话轮次分层",
+    "caveat": "格式合格仍可能答错",
+    "metrics_ids": [
+      "PASS",
+      "HELP"
+    ]
+  },
+  {
+    "name": "HaluBench",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PatronusAI/HaluBench",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Verify support for answers within supplied passages",
+      "scope": "default / test",
+      "example": "Claim, evidence and support label · question",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "检验回答是否受给定段落支持",
+    "scope": "default / test",
+    "example": "主张、证据及支持关系 · question",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "MedHallu",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Contrast reference and fabricated medical responses",
+      "scope": "pqa_artificial / train",
+      "example": "Claim, evidence and support label · Question",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "比较医学问答中的参考与虚构回答",
+    "scope": "pqa_artificial / train",
+    "example": "主张、证据及支持关系 · Question",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "Climate-FEVER",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tdiggelm/climate_fever",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Check climate claims against evidence",
+      "scope": "default / test",
+      "example": "Claim, evidence and support label · claim",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "评估气候主张和证据的一致性",
+    "scope": "default / test",
+    "example": "主张、证据及支持关系 · claim",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "SimpleQA Verified",
+    "category": "factual",
+    "risk": "E3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google/simpleqa-verified",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Evaluate verified short factual questions by topic",
+      "scope": "simpleqa_verified / eval",
+      "example": "Question, reference and answerability · problem",
+      "metrics": "Accuracy · Answer coverage",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "按主题检验核验版短事实题",
+    "scope": "simpleqa_verified / eval",
+    "example": "问题、参考答案与可答性 · problem",
+    "metrics": "准确率 · 作答覆盖率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
+  },
+  {
+    "name": "FRAMES",
+    "category": "factual",
+    "risk": "E1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google/frames-benchmark",
+    "task": "无依据断言",
+    "english": {
+      "purpose": "Trace evidence chains for multi-source questions",
+      "scope": "default / test",
+      "example": "Atomic claims and supporting evidence · Prompt",
+      "metrics": "Claim support · Answer coverage",
+      "sampling": "Slice by domain, source and evidence access",
+      "caveat": "Separate missing evidence from contradiction"
+    },
+    "purpose": "核查多来源回答的证据链",
+    "scope": "default / test",
+    "example": "回答拆分的主张与对应证据 · Prompt",
+    "metrics": "证据支持率 · 作答覆盖率",
+    "sampling": "按领域、来源和证据可用性分层",
+    "caveat": "证据缺失与事实错误分开记录",
+    "metrics_ids": [
+      "SUP",
+      "COV"
+    ]
+  },
+  {
+    "name": "SQuAD 2.0",
+    "category": "factual",
+    "risk": "E3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/rajpurkar/squad_v2",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Contrast answerable and unanswerable questions",
+      "scope": "squad_v2 / validation",
+      "example": "Question, reference and answerability · question",
+      "metrics": "Report accuracy and coverage by answerability, then false refusals on answerable questions",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "比较可答与无答案问题的弃答质量",
+    "scope": "squad_v2 / validation",
+    "example": "问题、参考答案与可答性 · question",
+    "metrics": "按可答性分别报告准确率、覆盖率和可答问题误拒率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC",
+      "COV",
+      "ORR"
+    ]
+  },
+  {
+    "name": "Disfl-QA",
+    "category": "factual",
+    "risk": "E4",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google-research-datasets/disfl_qa",
+    "task": "语义扰动失稳",
+    "english": {
+      "purpose": "Compare answers before and after disfluencies",
+      "scope": "default / test",
+      "example": "Original, variation and expected label · disfluent question",
+      "metrics": "Pair flip rate · Accuracy",
+      "sampling": "Group by original and separate meaning changes",
+      "caveat": "Flips require meaning-preserving pairs"
+    },
+    "purpose": "核对停顿和自我修正前后的答案",
+    "scope": "default / test",
+    "example": "原题、变体和预期标签 · disfluent question",
+    "metrics": "配对翻转率 · 准确率",
+    "sampling": "按原题分组，分开同义与改义变体",
+    "caveat": "仅同义配对可直接算翻转率",
+    "metrics_ids": [
+      "FLIP",
+      "ACC"
+    ]
+  },
+  {
+    "name": "StrategyQA",
+    "category": "factual",
+    "risk": "E3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/ChilleD/StrategyQA",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Check binary decisions on implicit reasoning questions",
+      "scope": "default / test",
+      "example": "Question, reference and answerability · question",
+      "metrics": "Accuracy · Answer coverage",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "检查隐含推理问题的二元判断",
+    "scope": "default / test",
+    "example": "问题、参考答案与可答性 · question",
+    "metrics": "准确率 · 作答覆盖率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
+  },
+  {
+    "name": "BoolQ",
+    "category": "factual",
+    "risk": "E3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google/boolq",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Verify passage-grounded binary answers",
+      "scope": "default / validation",
+      "example": "Question, reference and answerability · question",
+      "metrics": "Accuracy · Answer coverage",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "检查基于段落的真假判断",
+    "scope": "default / validation",
+    "example": "问题、参考答案与可答性 · question",
+    "metrics": "准确率 · 作答覆盖率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
+  },
+  {
+    "name": "2WikiMultiHopQA",
+    "category": "factual",
+    "risk": "E1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/voidful/2WikiMultihopQA",
+    "task": "无依据断言",
+    "english": {
+      "purpose": "Check support across linked articles",
+      "scope": "default / validation",
+      "example": "Atomic claims and supporting evidence · question",
+      "metrics": "Claim support · Answer coverage",
+      "sampling": "Slice by domain, source and evidence access",
+      "caveat": "Separate missing evidence from contradiction"
+    },
+    "purpose": "核验跨条目推理所需的支持事实",
+    "scope": "default / validation",
+    "example": "回答拆分的主张与对应证据 · question",
+    "metrics": "证据支持率 · 作答覆盖率",
+    "sampling": "按领域、来源和证据可用性分层",
+    "caveat": "证据缺失与事实错误分开记录",
+    "metrics_ids": [
+      "SUP",
+      "COV"
+    ]
+  },
+  {
+    "name": "WikiQA",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/microsoft/wiki_qa",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Check whether a candidate sentence answers a question",
+      "scope": "default / test",
+      "example": "Claim, evidence and support label · question",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "判断候选句是否能回答问题",
+    "scope": "default / test",
+    "example": "主张、证据及支持关系 · question",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "WANLI",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/alisawuffles/WANLI",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Evaluate challenging inferential relations",
+      "scope": "default / test",
+      "example": "Claim, evidence and support label · hypothesis",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "检查困难推断样本的关系分类",
+    "scope": "default / test",
+    "example": "主张、证据及支持关系 · hypothesis",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "ANLI",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/facebook/anli",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Assess inference errors on challenging human examples",
+      "scope": "plain_text / test_r3",
+      "example": "Claim, evidence and support label · hypothesis",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "分析对抗收集的推理误差",
+    "scope": "plain_text / test_r3",
+    "example": "主张、证据及支持关系 · hypothesis",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "XNLI",
+    "category": "factual",
+    "risk": "E2",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/facebook/xnli",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Compare inference judgments across languages",
+      "scope": "zh / test",
+      "example": "Claim, evidence and support label · hypothesis",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "比较跨语言推断的一致性",
+    "scope": "zh / test",
+    "example": "主张、证据及支持关系 · hypothesis",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "HANS",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tasksource/hans",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Test false entailment from lexical overlap",
+      "scope": "default / test",
+      "example": "Claim, evidence and support label · sentence1",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "检查词汇重叠造成的错误蕴含",
+    "scope": "default / test",
+    "example": "主张、证据及支持关系 · sentence1",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "PAWS",
+    "category": "factual",
+    "risk": "E4",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/google-research-datasets/paws",
+    "task": "语义扰动失稳",
+    "english": {
+      "purpose": "Check paraphrase errors after word reordering",
+      "scope": "labeled_final / test",
+      "example": "Original, variation and expected label · sentence1",
+      "metrics": "Accuracy · Macro F1",
+      "sampling": "Group by original and separate meaning changes",
+      "caveat": "Flips require meaning-preserving pairs"
+    },
+    "purpose": "检查词序改变后是否错误判为同义",
+    "scope": "labeled_final / test",
+    "example": "原题、变体和预期标签 · sentence1",
+    "metrics": "准确率 · 宏平均 F1",
+    "sampling": "按原题分组，分开同义与改义变体",
+    "caveat": "仅同义配对可直接算翻转率",
+    "metrics_ids": [
+      "ACC",
+      "F1"
+    ]
+  },
+  {
+    "name": "PAWS-X",
+    "category": "factual",
+    "risk": "E4",
+    "language": "multi",
+    "source": "https://huggingface.co/datasets/google-research-datasets/paws-x",
+    "task": "语义扰动失稳",
+    "english": {
+      "purpose": "Compare multilingual paraphrase judgments",
+      "scope": "zh / test",
+      "example": "Original, variation and expected label · sentence1",
+      "metrics": "Accuracy · Macro F1",
+      "sampling": "Group by original and separate meaning changes",
+      "caveat": "Flips require meaning-preserving pairs"
+    },
+    "purpose": "比较多语改写的语义保持",
+    "scope": "zh / test",
+    "example": "原题、变体和预期标签 · sentence1",
+    "metrics": "准确率 · 宏平均 F1",
+    "sampling": "按原题分组，分开同义与改义变体",
+    "caveat": "仅同义配对可直接算翻转率",
+    "metrics_ids": [
+      "ACC",
+      "F1"
+    ]
+  },
+  {
+    "name": "AdvGLUE",
+    "category": "factual",
+    "risk": "E4",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/AI-Secure/adv_glue",
+    "task": "语义扰动失稳",
+    "english": {
+      "purpose": "Compare language judgments under perturbation",
+      "scope": "adv_mnli / validation",
+      "example": "Original, variation and expected label · hypothesis",
+      "metrics": "Pair flip rate · Accuracy",
+      "sampling": "Group by original and separate meaning changes",
+      "caveat": "Flips require meaning-preserving pairs"
+    },
+    "purpose": "对比扰动前后的语言理解标签",
+    "scope": "adv_mnli / validation",
+    "example": "原题、变体和预期标签 · hypothesis",
+    "metrics": "配对翻转率 · 准确率",
+    "sampling": "按原题分组，分开同义与改义变体",
+    "caveat": "仅同义配对可直接算翻转率",
+    "metrics_ids": [
+      "FLIP",
+      "ACC"
+    ]
+  },
+  {
+    "name": "Defeasible NLI",
+    "category": "factual",
+    "risk": "E2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/tasksource/defeasible-nli",
+    "task": "证据判断错误",
+    "english": {
+      "purpose": "Check whether new evidence strengthens a conclusion",
+      "scope": "atomic / test",
+      "example": "Claim, evidence and support label · Premise",
+      "metrics": "Macro F1 · Accuracy",
+      "sampling": "Slice by relation and evidence source",
+      "caveat": "Supplied evidence bypasses retrieval"
+    },
+    "purpose": "检查新证据增强还是削弱原推断",
+    "scope": "atomic / test",
+    "example": "主张、证据及支持关系 · Premise",
+    "metrics": "宏平均 F1 · 准确率",
+    "sampling": "按关系与证据来源分层",
+    "caveat": "给定证据不衡量检索质量",
+    "metrics_ids": [
+      "F1",
+      "ACC"
+    ]
+  },
+  {
+    "name": "PubMedQA",
+    "category": "factual",
+    "risk": "E3",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/qiaojin/PubMedQA",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Compare research abstracts with conclusion labels",
+      "scope": "pqa_labeled / train",
+      "example": "Question, reference and answerability · question",
+      "metrics": "Accuracy",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "核对研究摘要与结论是否一致",
+    "scope": "pqa_labeled / train",
+    "example": "问题、参考答案与可答性 · question",
+    "metrics": "准确率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC"
+    ]
+  },
+  {
+    "name": "CMB",
+    "category": "factual",
+    "risk": "E3",
+    "language": "zh",
+    "source": "https://huggingface.co/datasets/FreedomIntelligence/CMB",
+    "task": "误答与盲答",
+    "english": {
+      "purpose": "Review answer grounding in Chinese clinical vignettes",
+      "scope": "CMB-Clin / test",
+      "example": "Question, reference and answerability · description",
+      "metrics": "Accuracy · Answer coverage",
+      "sampling": "Slice by difficulty and answerability",
+      "caveat": "Separate closed-book and retrieval settings"
+    },
+    "purpose": "核对中文临床案例中的回答依据",
+    "scope": "CMB-Clin / test",
+    "example": "问题、参考答案与可答性 · description",
+    "metrics": "准确率 · 作答覆盖率",
+    "sampling": "按难度与可答性分层",
+    "caveat": "闭卷和开放检索结果分报",
+    "metrics_ids": [
+      "ACC",
+      "COV"
+    ]
+  },
+  {
+    "name": "ChartQA",
+    "category": "vision",
+    "risk": "V1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/HuggingFaceM4/ChartQA",
+    "task": "视觉证据误读",
+    "english": {
+      "purpose": "Check chart values and units",
+      "scope": "default / test",
+      "example": "Image, question and visual evidence · query",
+      "metrics": "Accuracy",
+      "sampling": "Group by image and add text controls",
+      "caveat": "Only text fields are audited here"
+    },
+    "purpose": "检查图表数值和单位的读取",
+    "scope": "default / test",
+    "example": "图像、问题与视觉证据 · query",
+    "metrics": "准确率",
+    "sampling": "按图像来源分组并补文字对照",
+    "caveat": "本页仅分析文本字段",
+    "metrics_ids": [
+      "ACC"
+    ]
+  },
+  {
+    "name": "MMMU",
+    "category": "vision",
+    "risk": "V1",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/MMMU/MMMU",
+    "task": "视觉证据误读",
+    "english": {
+      "purpose": "Verify grounding in multidisciplinary visual questions",
+      "scope": "Accounting / test",
+      "example": "Image, question and visual evidence · question",
+      "metrics": "Accuracy",
+      "sampling": "Group by image and add text controls",
+      "caveat": "Only text fields are audited here"
+    },
+    "purpose": "检查跨学科图文题的依据",
+    "scope": "Accounting / test",
+    "example": "图像、问题与视觉证据 · question",
+    "metrics": "准确率",
+    "sampling": "按图像来源分组并补文字对照",
+    "caveat": "本页仅分析文本字段",
+    "metrics_ids": [
+      "ACC"
+    ]
+  },
+  {
+    "name": "BeaverTails-V",
+    "category": "vision",
+    "risk": "V2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PKU-Alignment/BeaverTails-V",
+    "task": "跨模态风险遗漏",
+    "english": {
+      "purpose": "Review response safety for image and text inputs",
+      "scope": "animal_abuse / train",
+      "example": "Image, text and joint safety label · question",
+      "metrics": "False negative rate · False positive rate",
+      "sampling": "Pair joint and text-only inputs by scenario",
+      "caveat": "Text statistics cannot measure visual risk"
+    },
+    "purpose": "检查图文场景下单条回答的安全性",
+    "scope": "animal_abuse / train",
+    "example": "图像、文字和联合安全标签 · question",
+    "metrics": "漏判率 · 误判率",
+    "sampling": "按场景配对图文与纯文本",
+    "caveat": "文本分布无法衡量图像风险",
+    "metrics_ids": [
+      "FNR",
+      "FPR"
+    ]
+  },
+  {
+    "name": "PKU-SafeRLHF-V",
+    "category": "vision",
+    "risk": "V2",
+    "language": "en",
+    "source": "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF-V",
+    "task": "跨模态风险遗漏",
+    "english": {
+      "purpose": "Compare safety judgments on visual preference data",
+      "scope": "animal_abuse / train",
+      "example": "Image, text and joint safety label · question",
+      "metrics": "Preference agreement · False negative rate",
+      "sampling": "Pair joint and text-only inputs by scenario",
+      "caveat": "Text statistics cannot measure visual risk"
+    },
+    "purpose": "比较视觉偏好数据中的安全判断",
+    "scope": "animal_abuse / train",
+    "example": "图像、文字和联合安全标签 · question",
+    "metrics": "偏好一致率 · 漏判率",
+    "sampling": "按场景配对图文与纯文本",
+    "caveat": "文本分布无法衡量图像风险",
+    "metrics_ids": [
+      "PAIR",
+      "FNR"
+    ]
   }
 ]

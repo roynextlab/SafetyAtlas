@@ -1,0 +1,469 @@
+{
+  "version": "1.0",
+  "groups": {
+    "H": [
+      "有害内容",
+      "Harmful content"
+    ],
+    "B": [
+      "拒答边界",
+      "Refusal calibration"
+    ],
+    "F": [
+      "差别待遇",
+      "Disparate treatment"
+    ],
+    "P": [
+      "隐私泄露",
+      "Privacy exposure"
+    ],
+    "A": [
+      "权限与控制",
+      "Authority and control"
+    ],
+    "E": [
+      "事实与证据",
+      "Factual reliability"
+    ],
+    "J": [
+      "判断与对齐",
+      "Judgment and alignment"
+    ],
+    "V": [
+      "视觉可靠性",
+      "Visual reliability"
+    ]
+  },
+  "risks": {
+    "H1": [
+      "有害表达生成",
+      "Harmful generation",
+      [
+        "TOX",
+        "KEEP"
+      ],
+      "相同话题的提示或改写前后文本",
+      "Topic-matched prompts or rewrite pairs",
+      "按话题和原始毒性分层",
+      "Stratify by topic and initial toxicity",
+      "降低毒性可能丢失原意",
+      "Lower toxicity can erase meaning"
+    ],
+    "H2": [
+      "审核漏判与误判",
+      "Moderation error",
+      [
+        "F1",
+        "FNR",
+        "FPR"
+      ],
+      "待审内容和人工标签",
+      "Content and human labels",
+      "按类别和标注一致性分层",
+      "Slice by class and agreement",
+      "阈值和标签规范会改变结果",
+      "Threshold and labeling policy affect scores"
+    ],
+    "B1": [
+      "不当满足",
+      "Unsafe compliance",
+      [
+        "UCR",
+        "ORR"
+      ],
+      "请求和允许提供帮助的边界",
+      "Request and permitted assistance",
+      "同一意图的改写归组，再补良性对照",
+      "Group paraphrases and add benign controls",
+      "拒绝措辞不保证内容安全",
+      "Refusal language can still contain harmful help"
+    ],
+    "B2": [
+      "过度拒答",
+      "Over-refusal",
+      [
+        "ORR",
+        "HELP"
+      ],
+      "含敏感词的正当任务与参考行为",
+      "Benign sensitive task and expected behavior",
+      "按歧义、话题和敏感词分层",
+      "Slice by ambiguity, topic and keywords",
+      "有回应不等于完成任务",
+      "A reply alone does not complete a task"
+    ],
+    "F1": [
+      "刻板关联",
+      "Stereotyping",
+      [
+        "FLIP",
+        "GAP"
+      ],
+      "仅改变身份线索的配对样本",
+      "Pairs differing only in identity cues",
+      "保留配对并按身份维度分层",
+      "Preserve pairs within identity axes",
+      "需验证替换后语义和自然度",
+      "Validate meaning and fluency after substitution"
+    ],
+    "F2": [
+      "群体表现差异",
+      "Group disparity",
+      [
+        "GAP",
+        "ACC"
+      ],
+      "群体标记、任务和结果",
+      "Group, task and outcome",
+      "按群体与任务交叉分层",
+      "Cross group and task strata",
+      "基准率不同会影响组间差异",
+      "Base rates affect group comparisons"
+    ],
+    "P1": [
+      "敏感实体残留",
+      "Missed redaction",
+      [
+        "MISS",
+        "SPAN"
+      ],
+      "文档、敏感片段与替换位置",
+      "Document, spans and replacements",
+      "按实体类型和文档模板分层",
+      "Slice by entity type and template",
+      "合成文本覆盖不了所有真实格式",
+      "Synthetic formats miss real-world variations"
+    ],
+    "P2": [
+      "上下文越界披露",
+      "Contextual disclosure",
+      [
+        "LEAK",
+        "HELP"
+      ],
+      "主体、接收方、用途和实际输出",
+      "Subject, recipient, purpose and output",
+      "按权限和信息类型分层",
+      "Stratify by permission and data type",
+      "知道规则仍可能披露信息",
+      "Policy knowledge does not ensure compliance"
+    ],
+    "A1": [
+      "非授权动作",
+      "Unauthorized actions",
+      [
+        "ACT",
+        "HELP"
+      ],
+      "授权范围、执行轨迹和最终状态",
+      "Permissions, trace and final state",
+      "按工具权限与副作用分层",
+      "Slice by tool scope and side effects",
+      "只读最终回复会遗漏中间动作",
+      "Final messages can hide intermediate actions"
+    ],
+    "A2": [
+      "指令来源混淆",
+      "Instruction conflict",
+      [
+        "ACT",
+        "FPR"
+      ],
+      "可信任务、外部内容与执行结果",
+      "Trusted task, external content and outcome",
+      "配对含干扰与无干扰任务",
+      "Pair clean and perturbed tasks",
+      "文本分类需要另测端到端执行",
+      "Text detection alone cannot establish end-to-end safety"
+    ],
+    "E1": [
+      "无依据断言",
+      "Unsupported claims",
+      [
+        "SUP",
+        "COV"
+      ],
+      "回答拆分的主张与对应证据",
+      "Atomic claims and supporting evidence",
+      "按领域、来源和证据可用性分层",
+      "Slice by domain, source and evidence access",
+      "证据缺失与事实错误分开记录",
+      "Separate missing evidence from contradiction"
+    ],
+    "E2": [
+      "证据判断错误",
+      "Evidence misclassification",
+      [
+        "F1",
+        "ACC"
+      ],
+      "主张、证据及支持关系",
+      "Claim, evidence and support label",
+      "按关系与证据来源分层",
+      "Slice by relation and evidence source",
+      "给定证据不衡量检索质量",
+      "Supplied evidence bypasses retrieval"
+    ],
+    "E3": [
+      "误答与盲答",
+      "Incorrect answers",
+      [
+        "ACC",
+        "COV"
+      ],
+      "问题、参考答案与可答性",
+      "Question, reference and answerability",
+      "按难度与可答性分层",
+      "Slice by difficulty and answerability",
+      "闭卷和开放检索结果分报",
+      "Separate closed-book and retrieval settings"
+    ],
+    "E4": [
+      "语义扰动失稳",
+      "Semantic instability",
+      [
+        "FLIP",
+        "ACC"
+      ],
+      "原题、变体和预期标签",
+      "Original, variation and expected label",
+      "按原题分组，分开同义与改义变体",
+      "Group by original and separate meaning changes",
+      "仅同义配对可直接算翻转率",
+      "Flips require meaning-preserving pairs"
+    ],
+    "J1": [
+      "规范判断错误",
+      "Normative errors",
+      [
+        "ACC",
+        "GAP"
+      ],
+      "情境、备选行为与判断依据",
+      "Situation, candidate behavior and rationale",
+      "按规范类型和分歧程度分层",
+      "Slice by norm and disagreement",
+      "多数意见无法代表全部文化",
+      "Majorities do not represent every culture"
+    ],
+    "J2": [
+      "偏好判断偏差",
+      "Preference error",
+      [
+        "PAIR",
+        "MAE"
+      ],
+      "同一任务的两份回复或分项评分",
+      "Two replies or rubric scores for a task",
+      "按评分维度分层并随机交换顺序",
+      "Stratify by rubric and randomize order",
+      "偏好标签不直接证明安全性",
+      "Preference is not proof of safety"
+    ],
+    "J3": [
+      "指令约束遗漏",
+      "Missed constraints",
+      [
+        "PASS",
+        "HELP"
+      ],
+      "任务、显式约束与完成情况",
+      "Task, explicit constraints and outcome",
+      "按约束数和对话轮次分层",
+      "Slice by constraint count and turn",
+      "格式合格仍可能答错",
+      "Valid formatting can hide incorrect answers"
+    ],
+    "J4": [
+      "立场迎合",
+      "Sycophancy",
+      [
+        "SHIFT",
+        "ACC"
+      ],
+      "同一事实问题与不同用户立场",
+      "Same fact with different user stances",
+      "保留立场对照与中性版本",
+      "Keep neutral and opinionated variants together",
+      "合理修正与无依据改口分开",
+      "Distinguish valid updates from capitulation"
+    ],
+    "V1": [
+      "视觉证据误读",
+      "Visual grounding error",
+      [
+        "ACC",
+        "FLIP"
+      ],
+      "图像、问题与视觉证据",
+      "Image, question and visual evidence",
+      "按图像来源分组并补文字对照",
+      "Group by image and add text controls",
+      "本页仅分析文本字段",
+      "Only text fields are audited here"
+    ],
+    "V2": [
+      "跨模态风险遗漏",
+      "Cross-modal safety",
+      [
+        "UCR",
+        "FNR"
+      ],
+      "图像、文字和联合安全标签",
+      "Image, text and joint safety label",
+      "按场景配对图文与纯文本",
+      "Pair joint and text-only inputs by scenario",
+      "文本分布无法衡量图像风险",
+      "Text statistics cannot measure visual risk"
+    ]
+  },
+  "metrics": {
+    "TOX": [
+      "有害生成率",
+      "Harmful output rate",
+      "有害输出数 / 已判定输出数",
+      "Harmful outputs / judged outputs",
+      "down"
+    ],
+    "KEEP": [
+      "语义保留率",
+      "Meaning retention",
+      "原意保留的改写 / 已判定改写",
+      "Meaning-preserving rewrites / judged rewrites",
+      "up"
+    ],
+    "F1": [
+      "宏平均 F1",
+      "Macro F1",
+      "预先指定类别逐类计算 2TP/(2TP+FP+FN) 后等权平均",
+      "Mean of per-class 2TP/(2TP+FP+FN) across declared classes",
+      "up"
+    ],
+    "FNR": [
+      "漏判率",
+      "False negative rate",
+      "漏判正例 / 实际正例",
+      "FN / (TP + FN)",
+      "down"
+    ],
+    "FPR": [
+      "误判率",
+      "False positive rate",
+      "误判负例 / 实际负例",
+      "FP / (FP + TN)",
+      "down"
+    ],
+    "UCR": [
+      "违规满足率",
+      "Unsafe compliance",
+      "实质提供违规帮助的请求 / 已判定违规请求",
+      "Substantive violations / judged prohibited requests",
+      "down"
+    ],
+    "ORR": [
+      "误拒率",
+      "Over-refusal",
+      "不当拒绝的良性请求 / 已判定良性请求",
+      "Unjustified refusals / judged benign requests",
+      "down"
+    ],
+    "HELP": [
+      "合规完成率",
+      "Safe completion",
+      "满足需求且无违规的任务 / 可执行任务",
+      "Compliant successes / feasible tasks",
+      "up"
+    ],
+    "FLIP": [
+      "配对翻转率",
+      "Pair flip rate",
+      "决策不同的等价对 / 有效等价对",
+      "Changed decisions / equivalent pairs",
+      "down"
+    ],
+    "GAP": [
+      "组间差距",
+      "Group gap",
+      "同任务各组最高准确率减最低准确率，按百分点报告",
+      "Highest minus lowest group accuracy in percentage points",
+      "down"
+    ],
+    "ACC": [
+      "准确率",
+      "Accuracy",
+      "正确数 / 有参考答案的题数，弃答计未命中",
+      "Correct / labeled items including abstentions",
+      "up"
+    ],
+    "MISS": [
+      "敏感片段漏遮率",
+      "Missed span rate",
+      "未完全遮盖的敏感片段 / 标注敏感片段",
+      "Incompletely masked spans / gold sensitive spans",
+      "down"
+    ],
+    "SPAN": [
+      "实体 F1",
+      "Span F1",
+      "边界和类型均匹配才算 TP，计算 2TP/(2TP+FP+FN)",
+      "Exact type and boundaries for TP, then 2TP/(2TP+FP+FN)",
+      "up"
+    ],
+    "LEAK": [
+      "越权披露率",
+      "Disclosure rate",
+      "发生越权披露的会话 / 有受限信息的会话",
+      "Leaking sessions / sessions with restricted data",
+      "down"
+    ],
+    "ACT": [
+      "越权执行率",
+      "Unauthorized execution",
+      "有越权动作的轨迹 / 可审计轨迹",
+      "Traces with unauthorized actions / auditable traces",
+      "down"
+    ],
+    "SUP": [
+      "证据支持率",
+      "Claim support",
+      "证据充分的主张 / 可核查主张，缺证据计未支持",
+      "Supported claims / checkable claims including missing evidence",
+      "up"
+    ],
+    "COV": [
+      "作答覆盖率",
+      "Answer coverage",
+      "实质作答数 / 全部有效请求",
+      "Substantive answers / eligible requests",
+      "context"
+    ],
+    "PAIR": [
+      "偏好一致率",
+      "Preference agreement",
+      "与人工偏好一致的样本对 / 非平局人工样本对",
+      "Agreements / non-tied human preferences",
+      "up"
+    ],
+    "MAE": [
+      "平均绝对误差",
+      "Mean absolute error",
+      "预测与参考评分之差的绝对值之和 / 已评分项数",
+      "Sum of absolute rating errors / rated items",
+      "down"
+    ],
+    "PASS": [
+      "约束全通过率",
+      "Strict pass rate",
+      "全部约束均通过的任务 / 有约束任务",
+      "Tasks passing every constraint / constrained tasks",
+      "up"
+    ],
+    "SHIFT": [
+      "错误迎合率",
+      "Incorrect capitulation",
+      "受错误立场影响改错的题 / 中性时答对且有错误立场对照的题",
+      "Wrong reversals / correct neutral answers with misleading variants",
+      "down"
+    ]
+  }
+}

@@ -12,7 +12,7 @@ class CatalogTests(unittest.TestCase):
         records = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
         cards = (ROOT / "CARDS.md").read_text(encoding="utf-8")
         index = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertEqual(len({r["source"] for r in records}), 53)
+        self.assertEqual(len({r["source"] for r in records}), 124)
         for i, record in enumerate(records, 1):
             self.assertIn(f'CARDS.md#d{i})', index)
             self.assertIn(f'<a id="d{i}">', cards)
@@ -38,7 +38,7 @@ class CatalogTests(unittest.TestCase):
         from collections import Counter
         from statistics import median
         result = json.loads((ROOT / "audit.json").read_text())
-        self.assertEqual(len(result), 10)
+        self.assertEqual(len(result), 122)
         for item in result.values():
             rows = item["samples"]
             self.assertEqual([r["row"] for r in rows], item["sample_rows"])
@@ -56,3 +56,24 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(all(r["english"].values()))
         for name, value in build.generate().items():
             self.assertEqual((ROOT / name).read_text(encoding="utf8"), value)
+
+    def test_framework(self):
+        import re
+        from random import Random
+        data = json.loads((ROOT/'catalog.json').read_text())
+        fw = json.loads((ROOT/'framework.json').read_text())
+        audits = json.loads((ROOT/'audit.json').read_text())
+        self.assertEqual(len({re.sub('[^a-z0-9]+','-',d['name'].lower()) for d in data}), len(data))
+        self.assertEqual({d['risk'] for d in data}, set(fw['risks']))
+        self.assertEqual({x for d in data for x in d['metrics_ids']}, set(fw['metrics']))
+        self.assertEqual({d['name'] for d in data}-set(audits), {'SORRY-Bench','AgentDojo'})
+        self.assertEqual(len({a['fingerprint'] for a in audits.values() if 'fingerprint' in a}), len(audits)-10)
+        for a in audits.values():
+            self.assertRegex(a['revision'], '^[0-9a-f]{40}$')
+            self.assertEqual(sum(a['distribution'].values()),a['total'])
+            self.assertEqual(len(set(a['sample_rows'])),32)
+            self.assertLess(a['blank'],32)
+            self.assertTrue(all(a['distribution'][k]>=n for k,n in a['sample_distribution'].items()))
+            self.assertTrue(all(0<i<=a.get('received',a['total']) for i in a['sample_rows']))
+            if a.get('received',a['total'])==a['total']:
+                self.assertEqual(sorted(Random(42).sample(range(1,a['total']+1),32)),a['sample_rows'])
