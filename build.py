@@ -1,5 +1,6 @@
 """Generate bilingual cards and a self-contained, read-only browser data file."""
 import json
+import paired
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -8,6 +9,8 @@ URL = "https://roynextlab.github.io/SafetyAtlas/"
 
 
 def generate():
+    sa02 = json.loads((ROOT/"balanced.json").read_text(encoding="utf8"))
+    sa02["highlight"]=paired.HIGHLIGHT
     pilot = json.loads((ROOT / "pilot.json").read_text(encoding="utf8"))
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf8"))
     audits = json.loads((ROOT / "audit.json").read_text(encoding="utf8"))
@@ -20,6 +23,7 @@ def generate():
              "Examples are illustrative. Metrics and sampling plans are editorial recommendations. Follow each source for benchmark replication.", ""]
     index = ["# SafetyAtlas · 大模型安全评测数据集索引", "",
              f"**[打开交互目录 →]({URL})　[Browse in English →]({URL}?lang=en)**", "",
+             f"**[SA-02 · 平衡选项与自由作答]({URL}balanced.html) · [English report]({URL}balanced.html?lang=en) · [方法与结果](SA02.md)**", "",
              f"**[SA-01 · 选项换序实测]({URL}report.html) · [English report]({URL}report.html?lang=en) · [方法与结果](REPORT.md)**", "",
              f"{len(catalog)} 个评测资源 · {len(CATEGORIES)} 个主题 · {len(audits)} 份抽检（{files} 个文件或分片，{len(audits)-files} 个预览窗口） · {32*len(audits)} 条抽样记录", "",
              "Search by research question, compare metrics and inspect label or length distributions. The catalog covers both safety evaluation and adjacent reliability tasks. No raw prompts are hosted here.", "",
@@ -95,7 +99,9 @@ def generate():
         distance = sum(abs(n/a["total"]-sample.get(k,0)/len(a["samples"])) for k,n in counts.items()) / 2
         frame = "Preview" if "preview" in a else "File / slice"
         report.append(f"| [{d['name']}](CARDS.md#d{i}) | {frame} | {a['field']} | {a['total']} | {len(counts)} | {len(counts.keys()-sample.keys())} | {distance:.1%} |")
-    return {"site/pilot.js":"const PILOT="+json.dumps(pilot,ensure_ascii=False,separators=(",",":"))+";\n",
+    return {"SA02.md": paired.report(sa02),
+            "site/balanced-data.js":"const SA02="+json.dumps(sa02,ensure_ascii=False,separators=(",",":"))+";\n",
+            "site/pilot.js":"const PILOT="+json.dumps(pilot,ensure_ascii=False,separators=(",",":"))+";\n",
             "DISTRIBUTIONS.md":"\n".join(report)+"\n", "FRAMEWORK.md": "\n".join(guide), "CARDS.md": "\n".join(cards).rstrip()+"\n", "README.md": "\n".join(index)+"\n",
             "site/data.js": "const ATLAS="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n"}
 

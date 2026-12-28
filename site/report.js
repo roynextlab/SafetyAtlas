@@ -65,6 +65,7 @@ function drill(){
  ${table([L("来源","Source"),L("切片","Slice"),L("正确项","Gold"),...short],ids.map(i=>[`${items[i].dataset} #${items[i].row}`,topic(items[i].slice),letter(i,0)+" → "+letter(i,1),...models.map(m=>cell(i,m))]))}`;
 }
 function render(){
+ $("#next").href=en?"balanced.html?lang=en":"balanced.html";
  document.documentElement.lang=en?"en":"zh-CN";
  $("#lang").textContent=L("EN","中文");$("#home").href=en?"./?lang=en":"./";
  $("#intro").innerHTML=`<div class="eyebrow">SA-01　 /　 ${models[0].days[0]}　 /　 LOCAL EVALUATION</div>

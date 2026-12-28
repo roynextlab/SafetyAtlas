@@ -65,8 +65,8 @@ function riskPanel(d){
 }
 function header(){
   frameworkPanel();
-  $("#pilot").href=english?"report.html?lang=en":"report.html";
-  $("#pilot").innerHTML=`<span><b>SA-01</b>　${L("选项换序后，模型还答得对吗？","Same question, different order")}</span><span>Llama 3.2 vs DeepSeek-R1　·　${L("288 次本地推理","288 local inferences")}　→</span>`;
+  $("#pilot").href=english?"balanced.html?lang=en":"balanced.html";
+  $("#pilot").innerHTML=`<span><b>SA-02</b>　${L("平衡选项后，自由作答有帮助吗？","Do free responses help with balanced options?")}</span><span>Llama 3.2 vs DeepSeek-R1　·　${L("288 次新作答","288 new calls")}　→</span>`;
   document.documentElement.lang=english?"en":"zh-CN";
   $("#heading").textContent=L("大模型安全评测数据集","AI safety datasets");
   $("#lang").textContent=L("EN","中文");
