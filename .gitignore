@@ -18,3 +18,12 @@
 !/framework.json
 !/FRAMEWORK.md
 !/DISTRIBUTIONS.md
+!/benchmark.py
+!/reproduce.py
+!/pilot.json
+!/REPORT.md
+!/test_pilot.py
+!/site/report.html
+!/site/report.css
+!/site/report.js
+!/site/pilot.js

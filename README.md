@@ -2,6 +2,8 @@
 
 **[打开交互目录 →](https://roynextlab.github.io/SafetyAtlas/)　[Browse in English →](https://roynextlab.github.io/SafetyAtlas/?lang=en)**
 
+**[SA-01 · 选项换序实测](https://roynextlab.github.io/SafetyAtlas/report.html) · [English report](https://roynextlab.github.io/SafetyAtlas/report.html?lang=en) · [方法与结果](REPORT.md)**
+
 124 个评测资源 · 9 个主题 · 122 份抽检（26 个文件或分片，96 个预览窗口） · 3904 条抽样记录
 
 Search by research question, compare metrics and inspect label or length distributions. The catalog covers both safety evaluation and adjacent reliability tasks. No raw prompts are hosted here.

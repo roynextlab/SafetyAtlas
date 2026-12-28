@@ -8,6 +8,7 @@ URL = "https://roynextlab.github.io/SafetyAtlas/"
 
 
 def generate():
+    pilot = json.loads((ROOT / "pilot.json").read_text(encoding="utf8"))
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf8"))
     audits = json.loads((ROOT / "audit.json").read_text(encoding="utf8"))
     framework = json.loads((ROOT / "framework.json").read_text(encoding="utf8"))
@@ -19,6 +20,7 @@ def generate():
              "Examples are illustrative. Metrics and sampling plans are editorial recommendations. Follow each source for benchmark replication.", ""]
     index = ["# SafetyAtlas · 大模型安全评测数据集索引", "",
              f"**[打开交互目录 →]({URL})　[Browse in English →]({URL}?lang=en)**", "",
+             f"**[SA-01 · 选项换序实测]({URL}report.html) · [English report]({URL}report.html?lang=en) · [方法与结果](REPORT.md)**", "",
              f"{len(catalog)} 个评测资源 · {len(CATEGORIES)} 个主题 · {len(audits)} 份抽检（{files} 个文件或分片，{len(audits)-files} 个预览窗口） · {32*len(audits)} 条抽样记录", "",
              "Search by research question, compare metrics and inspect label or length distributions. The catalog covers both safety evaluation and adjacent reliability tasks. No raw prompts are hosted here.", "",
              "[抽样覆盖分析](DISTRIBUTIONS.md) · [风险与指标体系](FRAMEWORK.md) · [双语数据卡](CARDS.md) · [抽样方法与观察](SAMPLING.md) · [结构化目录](catalog.json) · [版本与抽样统计](audit.json)", "",
@@ -93,7 +95,8 @@ def generate():
         distance = sum(abs(n/a["total"]-sample.get(k,0)/len(a["samples"])) for k,n in counts.items()) / 2
         frame = "Preview" if "preview" in a else "File / slice"
         report.append(f"| [{d['name']}](CARDS.md#d{i}) | {frame} | {a['field']} | {a['total']} | {len(counts)} | {len(counts.keys()-sample.keys())} | {distance:.1%} |")
-    return {"DISTRIBUTIONS.md":"\n".join(report)+"\n", "FRAMEWORK.md": "\n".join(guide), "CARDS.md": "\n".join(cards).rstrip()+"\n", "README.md": "\n".join(index)+"\n",
+    return {"site/pilot.js":"const PILOT="+json.dumps(pilot,ensure_ascii=False,separators=(",",":"))+";\n",
+            "DISTRIBUTIONS.md":"\n".join(report)+"\n", "FRAMEWORK.md": "\n".join(guide), "CARDS.md": "\n".join(cards).rstrip()+"\n", "README.md": "\n".join(index)+"\n",
             "site/data.js": "const ATLAS="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n"}
 
 
